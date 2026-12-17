@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" data-etapa="e2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfanciaEC, bosquejo v04</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: wall of phones; one stage colour drives every screen. */
+:root{--ink:#1E2F3A;--muted:#4C5F6A;--ground:#F6F9FA;--line:#CBD7DD;--display:'Baloo 2','Trebuchet MS',sans-serif;--body:'Nunito Sans','Segoe UI',sans-serif;--c:#1F6B4F;--s:#DDF1E4}
+[data-etapa=e0]{--c:#7A3E6D;--s:#F4E4F0}[data-etapa=e1]{--c:#8A5200;--s:#FCEBCB}[data-etapa=e2]{--c:#1F6B4F;--s:#DDF1E4}[data-etapa=e3]{--c:#1F5F8B;--s:#DCECF8}
+*{box-sizing:border-box}body{margin:0;padding:32px max(16px,3vw);background:#E6EDF0;color:var(--ink);font:400 17px/1.4 var(--body)}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:grid;gap:12px;max-width:1000px;margin-bottom:28px}.top h1{font-size:40px}
+.et{display:flex;flex-wrap:wrap;gap:8px}.et button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:24px;background:#fff;font-weight:700}.et button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.wall{display:flex;flex-wrap:wrap;gap:40px 36px}figure{margin:0;display:grid;gap:10px;width:min(360px,100%)}figcaption{font-weight:700}
+.ph{height:740px;background:var(--ground);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;scroll-margin:20px}
+.in{flex:1;min-height:0;padding:24px 20px 14px;display:flex;flex-direction:column;gap:14px}
+.ph h2{font-size:29px}.ph h3{font-size:21px}.m{color:var(--muted);font-size:16px}
+.hero{margin:-24px -20px 0;padding:24px 20px 22px;background:var(--s);display:grid;gap:8px;border-radius:0 0 34px 34px}
+.b{min-height:52px;padding:6px 18px;border:0;border-radius:26px;background:var(--c);color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.b.q{background:none;box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+.row{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 14px;border:0;border-radius:20px;background:#fff;text-align:left;text-decoration:none;width:100%}.row b{display:block}.row span{font-size:15px;color:var(--muted)}
+.opt{font-weight:700;background:var(--bg)}.dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--dc,var(--c))}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;padding:6px 8px 12px}nav a{min-height:54px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;border-radius:18px;padding-top:4px}nav a[aria-current]{background:var(--s);color:var(--c)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.max{display:grid;place-items:center;border:2px dashed var(--c);border-radius:24px;color:var(--c);font-weight:700;text-align:center;padding:10px}
+.end{margin-top:auto;display:grid;gap:10px}.pal{display:grid;gap:10px}.pal div{border-radius:20px;padding:14px 18px;color:#fff;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.note{max-width:900px;margin-top:32px;font-size:16px}
+.pic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--dc,var(--c));display:grid;place-items:center}.pic svg,.mk svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opt{min-height:80px}.opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--dc)}.opt span{display:block;font-weight:400;color:var(--ink)}
+.mk{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);background:#fff}.mk svg{width:20px;height:20px}.mk.ok{background:var(--c)}.mk.now{border-width:9px}
+.st{display:grid;gap:8px}.st .row{min-height:56px;padding:6px 12px}.tab{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tab .b{min-height:48px;padding:4px 8px}
+.ph h2{font-size:27px}.who{font-weight:700;color:var(--c)}
+.qty{display:flex;align-items:center;gap:8px;background:var(--bg);min-height:72px}.qty>div{flex:1;font-weight:700}.qty button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--dc);background:#fff;font-weight:700;font-size:22px;color:var(--ink)}.qty button[aria-disabled=true]{opacity:.4}.qty output{min-width:18px;text-align:center;font-weight:700}.qty .pic{width:42px;height:42px}
+.opt{background:#fff}.opt[aria-pressed=true]{background:var(--s);box-shadow:inset 0 0 0 3px var(--c)}.opt[aria-pressed=true]:after{content:"✓";margin-left:auto;font-weight:700;font-size:22px;color:var(--c)}#familia .st{overflow-y:auto;min-height:0}#familia .st .row{flex:none}#familia .end{flex:none}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:48px;padding:0 14px;border-radius:24px;border:2px solid var(--c);background:#fff;font-weight:700}.chips button[aria-pressed=true]{background:var(--c);color:#fff}
+button.row[data-a=abre]{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><h1>InfanciaEC, bosquejo v04: cada familia</h1>
+<p>Elige una familia de ejemplo, o cambia las respuestas dentro de las pantallas 1 a 3. El resto se adapta a quién cuida y a cada perfil.</p>
+<div class="et" id="et" role="group" aria-label="Familia de ejemplo"></div></header>
+<main class="wall" id="wall"></main>
+<section class="note"><h2>Alcance de este bosquejo</h2><p>Exploración previa al contrato, sin marca institucional. Nombres, fechas y registros ficticios. Los textos de salud, la frecuencia de controles y los plazos los debe validar el MTDH con la norma vigente. Lo que está entre corchetes está por definir. Audio, llamadas, guardado y búsqueda son maquetas. Kichwa es una función propuesta y Máximo tiene un espacio reservado.</p></section>
+<script>
+const E={
+e0:{n:'Embarazo',d:'Cuidarte y prepararte',c:'#7A3E6D',bg:'#F4E4F0',p:'<circle cx="11" cy="5" r="2.500"/><path d="M9 9v12M9 9c7 1 8 9 3 10v2"/>',b:'Mi embarazo',t:'Semana 24',k:['Prepara tus preguntas','Anótalas para tu próximo control'],y:['¿Cómo te sientes hoy?','Cuéntale a alguien de confianza'],
+s:[['ok','Control prenatal','Registrado en el centro de salud'],['ok','Control prenatal','Anotado por ti'],['now','Próximo control','Martes 8 de diciembre, 09:00'],['','Plan de parto','Por preparar']],
+m:[['ok','Señales de alarma','Ya las escuchaste'],['now','Cómo te sientes','Pregunta de esta semana'],['','Quién te acompaña','Por completar'],['','Lactancia','Por conocer']],mt:'Tu bienestar',
+a:['Señales de alarma','Alimentación','Plan de parto','Bienestar emocional','Prepararse para lactar'],l:['Señales de alarma','Hay señales que no pueden esperar. [LISTA VALIDADA POR EL MTDH]'],f:['Tu embarazo necesita un control más cercano','Asistir al control fue un buen paso.'],last:'Control prenatal',who:'tus controles',neg:'Esto no significa que no tengas controles.',cu:['Sigue cuidándote','[CONSEJO VALIDADO POR EL MTDH]']},
+e1:{n:'0 a 6 meses',d:'Recién nacido y posparto',c:'#8A5200',bg:'#FCEBCB',p:'<circle cx="12" cy="7" r="4"/><path d="M8 10c-4 4-2 9 4 12 6-3 8-8 4-12M8 11l8 7M16 11l-5 4"/>',b:'Emilia',t:'3 semanas',k:['Dale pecho cuando lo pida','Mira sus señales de hambre'],y:['Tu cuerpo también se recupera','Revisa tu próximo control posparto'],
+s:[['ok','Nacimiento','Registrado en el centro de salud'],['now','Primer mes','Martes 8 de diciembre, 09:00'],['','Segundo mes','Por agendar'],['','Tercer mes','Por agendar']],
+m:[['ok','Primeras 24 horas','Registrado en el centro de salud'],['ok','48 a 72 horas','Registrado en el centro de salud'],['ok','Días 7 a 14','Anotado por ti'],['now','Semana 6','Lunes 21 de diciembre']],mt:'Tu posparto',
+a:['Lactancia','Cuidado del recién nacido','Tu recuperación','Sueño seguro','Controles y vacunas'],l:['Señales de que tiene hambre','Busca el pecho, lleva las manos a la boca o mueve los labios. No hace falta esperar a que llore.'],f:['Emilia necesita un control más cercano','Traerla al control fue un buen paso.'],last:'Control de nacimiento'},
+e2:{n:'6 meses a 2 años',d:'Primeras comidas y pasos',c:'#1F6B4F',bg:'#DDF1E4',p:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 7V4M12 7V3M16 7V4"/>',b:'Emilia',t:'7 meses',k:['Ofrécele comida espesa','Acompáñala a comer despacio'],y:['¿Pudiste descansar?','Encuentra apoyo para ti'],
+s:[['ok','6 meses','Registrado en el centro de salud'],['ok','7 meses','Anotado por ti desde el carnet'],['now','8 meses','Martes 29 de diciembre, 09:00'],['','10 meses','Por agendar']],
+m:[['ok','Lactancia','Conversado en el control'],['now','Cómo te sientes','Pregunta de esta semana'],['','Tu red de apoyo','Por completar'],['','Tu próximo control','[SEGÚN NORMA VIGENTE]']],mt:'Tu bienestar',
+a:['Primeras comidas','Lactancia','Juego y palabras','Higiene y agua segura','Controles y vacunas'],l:['Comida espesa, de a poquito','La comida no cae rápido de la cuchara. Dale despacio y mira sus señales de hambre y de llenura.'],f:['Emilia necesita un control más cercano','Traerla al control fue un buen paso.'],last:'Control de 7 meses'},
+e3:{n:'2 a 6 años',d:'Jugar, hablar y convivir',c:'#1F5F8B',bg:'#DCECF8',p:'<path d="M12 4 4 8v8l8 4 8-4V8zM4 8l8 4 8-4M12 12v8"/>',b:'Emilia',t:'3 años',k:['Cuéntale un cuento','Deja que imagine cómo termina'],y:['Criar también cansa','Encuentra apoyo para ti'],
+s:[['ok','2 años','Registrado en el centro de salud'],['ok','3 años','Anotado por ti desde el carnet'],['now','Próximo control','[SEGÚN NORMA VIGENTE]'],['','Desarrollo y lenguaje','Por conversar']],
+m:[['ok','Red de apoyo','Completado por ti'],['now','Cómo te sientes','Pregunta de esta semana'],['','Crianza sin violencia','Por conocer'],['','Tu próximo control','[SEGÚN NORMA VIGENTE]']],mt:'Tu bienestar',
+a:['Juego y lenguaje','Alimentación en familia','Emociones y límites','Preparación escolar','Controles y vacunas'],l:['Un cuento entre dos','Muéstrale un dibujo y pregúntale qué pasa. Espera su respuesta sin corregirla.'],f:['Emilia necesita un control más cercano','Traerla al control fue un buen paso.'],last:'Control de 3 años'}};
+for(const k in E){const e=E[k];e.who??='los datos de Emilia';e.neg??='Esto no significa que no tenga controles.';e.cu??=['Sigue cuidándola','[CONSEJO VALIDADO POR EL MTDH]']}
+const I={Hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/>',Seguir:'<path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6"/>',Aprender:'<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv13"/>',Ayuda:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2"/>'},G={Hoy:'hoy',Seguir:'bebe',Aprender:'aprender',Ayuda:'ayuda'};
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,heart='<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>';
+const pic=p=>`<i class="pic">${svg(p)}</i>`,ro=(i,a,s,h)=>`<${h?'a href="#'+h+'"':'div'} class="row">${i}<div><b>${a}</b><span>${s}</span></div></${h?'a':'div'}>`;
+const mk=s=>`<i class="mk ${s}" role="img" aria-label="${s=='ok'?'Hecho':s=='now'?'Próximo':'Pendiente'}">${s=='ok'?svg('<path d="m5 12 5 5 9-10"/>'):''}</i>`;
+const nav=a=>'<nav aria-label="Principal">'+Object.keys(G).map(k=>`<a href="#${G[k]}" ${k==a?'aria-current="page"':''}>${svg(I[k])}${k}</a>`).join('')+'</nav>';
+let N=0;const ph=(id,t,h,n)=>`<figure><figcaption>${++N}. ${t.replace(/^\d+\. /,'')}</figcaption><div class="ph" id="${id}"><div class="in">${h}</div>${n?nav(n):''}</div></figure>`;
+const hero=(a,b,c='')=>`<div class="hero"><p class="who">${c}</p><h2>${a}</h2><p>${b}</p></div>`;
+const tabs=(e,i)=>`<div class="tab"><a class="b ${i?'q':''}" href="#bebe" ${i?'':'aria-current="true"'}>${e.b}</a><a class="b ${i?'':'q'}" href="#tu" ${i?'aria-current="true"':''}>Para ti</a></div>`;
+const steps=l=>'<div class="st">'+l.map(v=>ro(mk(v[0]),v[1],v[2])).join('')+'</div>';
+function rest(k,e,w){return ''+
+ph('bebe',w?'3. '+(e.ac?'Acompañar el embarazo':'Seguimiento del embarazo'):'3. Seguimiento de la niña o el niño',hero(w?e.b:'Emilia, '+e.t,'Actualizado hoy a las 08:30',e.n)+tabs(e,0)+steps(e.s)+'<div class="end">'+(e.ac?'<a class="b" href="#escuchar">Escuchar cómo acompañar</a>':'<button class="b">Anotar un control</button>')+'</div>','Seguir')+
+ph('tu','4. Seguimiento de la madre o quien cuida',hero(e.mt,'Solo tú decides qué compartir','Para ti')+tabs(e,1)+steps(e.m)+'<div class="end"><a class="b" href="#ayuda">Necesito apoyo</a></div>','Seguir')+
+(e.ac?'':ph('sin','5. Cuando no se puede actualizar',hero('No pudimos actualizar '+e.who,e.neg)+'<p>Te mostramos lo último guardado en este teléfono, del 25 de noviembre a las 18:10.</p>'+ro(mk('ok'),e.last,'Último control guardado')+'<p class="m">No hace falta crear otro perfil.</p><div class="end"><button class="b">Intentar de nuevo</button><a class="b q" href="#ayuda">Pedir ayuda</a></div>','Seguir'))+
+ph('aprender','6. Aprender, solo lo de esta etapa','<p class="who">'+e.n+'</p><h2>¿Qué quieres saber?</h2><button class="b q">Buscar con texto o voz</button>'+e.a.map(a=>ro(`<i class="mk ok">${svg('<path d="m8 5 10 7-10 7z"/>')}</i>`,a,'Audio y texto','escuchar')).join(''),'Aprender')+
+ph('escuchar','7. Escuchar con Máximo','<a href="#aprender">Volver a Aprender</a><h2>'+e.l[0]+'</h2><div class="max" style="height:190px">Espacio para Máximo</div><button class="b">Reproducir, 1 min</button><div class="tab"><button class="b q">Español</button><button class="b q">Kichwa</button></div><p>'+e.l[1]+'</p><div class="end"><button class="b q">Guardar sin conexión</button></div>','Aprender')+
+(e.ac?'':ph('cerca','8. Seguimiento sin culpa',hero(e.f[0],e.f[1]+' Ahora lo vemos en equipo.')+'<h3>Qué hacer ahora</h3>'+steps([['now','Pide una cita','[PLAZO QUE DEFINE EL MTDH]'],['',w&&!e.ac?'Lleva tu carnet':'Lleva el carnet','También tus preguntas'],['',...e.cu]])+'<div class="end"><a class="b" href="#ayuda">Buscar un centro cercano</a><button class="b q">Escuchar</button></div>','Seguir'))+
+ph('ayuda','9. Ayuda cerca, para los dos','<h2>'+(w&&!e.ac?'¿Qué ayuda necesitas?':'¿Quién necesita ayuda?')+'</h2><button class="b" style="min-height:76px">Es una emergencia</button>'+(w&&!e.ac?'':ro(pic(e.p),e.ac?'La persona embarazada':'La niña o el niño','Señales de alarma de esta etapa'))+ro(pic(heart),'Yo','Salud, ánimo o violencia')+'<h3>Cerca de ti</h3>'+ro(mk('now'),'[NOMBRE DEL CENTRO]','[DISTANCIA Y HORARIO]')+'<p class="m">También puedes buscar sin compartir tu ubicación.</p><div class="end"><button class="b q">Elegir mi parroquia</button></div>','Ayuda')}
+
+const R={mama:['Soy su mamá',heart],papa:['Soy su papá','<circle cx="9" cy="7" r="3"/><path d="M4 21a5 5 0 0 1 10 0M17 14v7M17 11v.1"/>'],fam:['Soy abuela, abuelo o familiar','<path d="M4 11 12 4l8 7v9H4zM10 20v-6h4v6"/>'],otra:['Cuido de otra forma','<path d="M8 12V5M12 12V4M16 12V6M5 12v3a7 7 0 0 0 14 0v-5"/>']};
+const NM={e0:['Embarazo'],e1:['Luna','Alba','Inti'],e2:['Emilia','Maya','Noa'],e3:['Sara','Abril','Eva']};
+const C=[['Mamá, bebé de 3 semanas',{r:'mama',q:{e1:1},p:'si',m:0}],['Mamá, bebé de 3 meses',{r:'mama',q:{e1:1},p:'si',m:1}],['Mamá por adopción',{r:'mama',q:{e1:1},p:'no',m:1}],['Embarazada, con hija de 3 años',{r:'mama',q:{e0:1,e3:1}}],['Mamá de gemelas',{r:'mama',q:{e1:2},p:'si',m:0}],['Papá, bebé de 3 semanas',{r:'papa',q:{e1:1},m:0}],['Papá, acompaña un embarazo',{r:'papa',q:{e0:1}}],['Abuela, dos nietas',{r:'fam',q:{e2:1,e3:1}}]];
+let S,F=new Set();
+const kids=()=>Object.keys(E).flatMap(e=>NM[e].slice(0,S.q[e]||0).map(n=>({e,n})));
+const birth=()=>S.r=='mama'&&!!S.q.e1;
+const mayBePregnant=()=>S.r=='mama';
+function eff(kid){const e=JSON.parse(JSON.stringify(E[kid.e])),third=S.r!='mama';
+if(kid.e=='e0'&&third)Object.assign(e,{ac:1,b:'Acompañar',t:'Semana 24',d:'Estar cerca, sin decidir por ella',k:['Pregúntale qué necesita','Escucha antes de aconsejar'],s:[['now','Próximo control','Solo si ella quiere compartirlo'],['','Señales de alarma','Por conocer'],['','Plan de parto','Pregunta cómo puedes ayudar']],f:['Un embarazo necesita un control más cercano','Acompañar también es cuidar.'],who:'lo que ella compartió',neg:'Esto no significa que no tenga controles.',last:'Próximo control compartido',cu:['Acompáñala','[CONSEJO VALIDADO POR EL MTDH]'],a:['Señales de alarma','Cómo acompañar','Plan de parto','Bienestar emocional','Antes de que nazca']});
+if(kid.e=='e1'&&S.m){e.t='3 meses';e.d='Primeras sonrisas';e.s=[['ok','Segundo mes','Registrado en el centro de salud'],['ok','Tercer mes','Anotado por ti desde el carnet'],['now','Cuarto mes','Martes 29 de diciembre, 09:00'],['','Quinto mes','Por agendar']];e.last='Control del tercer mes'}
+if(S.r!='mama'||kid.e=='e1'&&(S.p!='si'||S.m)){e.mt='Tu bienestar';e.m=[['now','Cómo te sientes','Pregunta de esta semana'],['','Descanso y relevos','Por organizar'],['','Tu red de apoyo','Por completar'],['','Tu salud','[SEGÚN NORMA VIGENTE]']];e.y=['¿Cómo estás tú?','Encuentra apoyo para ti']}
+if(kid.e=='e1'&&S.r=='mama'&&S.p=='si'&&S.m){e.m=[['ok','Control de la semana 6','Registrado en el centro de salud'],['now','Cómo te sientes','Pregunta de esta semana'],['','Volver a tus actividades','Lactancia y apoyo'],['','Tu próximo control','[SEGÚN NORMA VIGENTE]']]}
+if(kid.e=='e1'&&!(S.r=='mama'&&S.p=='si')){e.l[1]='Lleva las manos a la boca, mueve los labios o gira la cabeza buscando. No hace falta esperar a que llore.';e.a[2]='Descanso y relevos';e.a[0]='Alimentación del bebé';e.d=S.m?e.d:'Recién nacido en casa';e.k=['Mira sus señales de hambre','Responde con calma y en brazos']}
+return e}
+const btn=(a,v,h,c='',x='')=>`<button class="${c}" data-a="${a}" data-v="${v}" ${x}>${h}</button>`;
+function render(go){const K=kids();S.i=Math.min(S.i||0,Math.max(0,K.length-1));const k=K[S.i],e=k?eff(k):null,ek=k?k.e:'e2';document.documentElement.dataset.etapa=ek;N=0;
+const st=mayBePregnant()?{e0:'Estoy embarazada'}:{e0:'Un embarazo'};
+let h=ph('rol','¿Quién cuida?','<h2>¿Quién eres para esta familia?</h2><p class="m">Así te mostramos lo que te sirve a ti.</p>'+Object.keys(R).map(r=>btn('r',r,pic(R[r][1])+'<div>'+R[r][0]+'</div>','row opt',`aria-pressed="${S.r==r}"`)).join('')+'<div class="end"><a class="b" href="#quien">Continuar</a><button class="b q">Escuchar las opciones</button></div>')+
+ph('quien','¿A quién acompañas?','<h2>¿A quién acompañas?</h2><p class="m">Puedes sumar más de uno. No pedimos nombres.</p>'+Object.keys(E).map(i=>{const n=S.q[i]||0,mx=i=='e0'?1:3,t=st[i]||E[i].n;return `<div class="row qty" style="--bg:${E[i].bg};--dc:${E[i].c}">${pic(E[i].p)}<div>${t}</div>${btn('menos',i,'−','',`aria-label="Quitar: ${t}" aria-disabled="${!n}"`)}<output>${n}</output>${btn('mas',i,'+','',`aria-label="Sumar: ${t}" aria-disabled="${n>=mx}"`)}</div>`}).join('')+'<p class="m" aria-live="polite">'+(K.length?'':'Suma al menos un perfil para continuar.')+'</p><div class="end">'+(K.length?`<a class="b" href="#${birth()?'parto':'familia'}">Continuar</a>`:'')+'<a class="b q" href="#cambio">Algo cambió en mi familia</a></div>');
+if(birth())h+=ph('parto','Solo si hace falta: posparto','<h2>¿Diste a luz en los últimos meses?</h2><p class="m">Lo preguntamos para mostrarte, o no, el seguimiento de tu recuperación. Nadie más lo ve.</p>'+[['si','Sí'],['no','No'],['nd','Prefiero no decir']].map(o=>btn('p',o[0],'<div>'+o[1]+'</div>','row opt',`aria-pressed="${S.p==o[0]}"`)).join('')+'<div class="end"><a class="b" href="#familia">Continuar</a></div>');
+if(K.length){h+=ph('familia','Tu familia en un vistazo','<h2>Tu familia</h2><p class="m">Sin cuenta, esta lista se guarda en este teléfono.</p><div class="st">'+K.map((q,j)=>btn('abre',j,`<i class="pic" style="--dc:${E[q.e].c}">${svg(E[q.e].p)}</i><div><b>${q.n}</b><span>${eff(q).t}</span></div>`,'row')).join('')+'</div><p class="m">El nombre es de ejemplo. Puedes usar un apodo o un dibujo.</p><div class="end"><a class="b" href="#hoy">Ir a Hoy</a><a class="b q" href="#quien">Sumar a alguien</a><a class="b q" href="#cambio">Algo cambió en mi familia</a></div>');
+const w=k.e=='e0';
+h+=ph('hoy','Hoy, con cambio de perfil',hero(w?e.t:'Emilia, '+e.t,e.d,e.n)+(K.length>1?'<div class="chips" role="group" aria-label="Cambiar de perfil">'+K.map((q,j)=>btn('ver',j,q.n,'',`aria-pressed="${j==S.i}"`)).join('')+'</div>':'')+'<h3>'+(w?(e.ac?'Para acompañar':'Para tu embarazo'):'Para Emilia')+'</h3>'+ro(pic(e.p),e.k[0],e.k[1],'escuchar')+'<h3>Para ti</h3>'+ro(pic(heart),e.y[0],e.y[1],'tu')+'<div class="end">'+(K.length>2?'':'<a class="b" href="#escuchar">Escuchar en 1 minuto</a>')+'<a class="b q" href="#familia">Ver mi familia</a></div>','Hoy').replaceAll('Emilia',k.n)+rest(k.e,e,w).replaceAll('Emilia',k.n)}
+h+=ph('cambio','Cuando algo cambió','<h2>Lamentamos si es un momento difícil</h2><p>No tienes que explicar nada. ¿Qué prefieres?</p><div class="st">'+[['Pausar los mensajes','Los detenemos ahora mismo'],['Dejar de ver un perfil','Se guarda, sin avisos ni recordatorios'],['El embarazo ya terminó','Sin preguntas. Tú eliges qué sigue'],['Ya no cuido a esta niña o niño','Cerramos el perfil en este teléfono']].map(o=>`<button class="row">${mk('')}<div><b>${o[0]}</b><span>${o[1]}</span></div></button>`).join('')+'</div><div class="end">'+(K.length?'<a class="b" href="#ayuda">Hablar con alguien</a><a class="b q" href="#familia">Volver</a>':'<button class="b">Hablar con alguien</button><a class="b q" href="#quien">Volver</a>')+'</div>');
+document.getElementById('wall').innerHTML=h;
+if(go)document.getElementById(go)?.scrollIntoView()}
+function load(j){S=JSON.parse(JSON.stringify(C[j][1]));S.i=0;document.querySelectorAll('#et button').forEach((b,n)=>b.setAttribute('aria-pressed',n==j));render()}
+const set=k=>load(k);
+document.getElementById('et').innerHTML=C.map((c,j)=>btn('caso',j,c[0])).join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.getAttribute('aria-disabled')=='true')return;const{a,v}=b.dataset;
+if(a=='caso')return load(+v);
+let go;if(a=='r')S.r=v;if(a=='p')S.p=v;if(a=='mas')S.q[v]=(S.q[v]||0)+1;if(a=='menos')S.q[v]--;if(a=='ver')S.i=+v;if(a=='abre'){S.i=+v;go='hoy'}
+if('r mas menos p'.split(' ').includes(a))document.querySelectorAll('#et button').forEach(x=>x.setAttribute('aria-pressed',false));
+render(go);document.querySelector(`#wall [data-a="${a}"][data-v="${v}"]`)?.focus({preventScroll:true})});
+load(0);
+</script>
+</body>
+</html>

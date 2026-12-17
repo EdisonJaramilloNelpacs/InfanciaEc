@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es" data-etapa="e2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfanciaEC, bosquejo v05</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: wall of phones; one stage colour drives every screen. */
+:root{--ink:#1E2F3A;--muted:#4C5F6A;--ground:#F6F9FA;--line:#CBD7DD;--display:'Baloo 2','Trebuchet MS',sans-serif;--body:'Nunito Sans','Segoe UI',sans-serif;--c:#1F6B4F;--s:#DDF1E4}
+[data-etapa=e0]{--c:#7A3E6D;--s:#F4E4F0}[data-etapa=e1]{--c:#8A5200;--s:#FCEBCB}[data-etapa=e2]{--c:#1F6B4F;--s:#DDF1E4}[data-etapa=e3]{--c:#1F5F8B;--s:#DCECF8}
+*{box-sizing:border-box}body{margin:0;padding:32px max(16px,3vw);background:#E6EDF0;color:var(--ink);font:400 17px/1.4 var(--body)}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:grid;gap:12px;max-width:1000px;margin-bottom:28px}.top h1{font-size:40px}
+.et{display:flex;flex-wrap:wrap;gap:8px}.et button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:24px;background:#fff;font-weight:700}.et button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.wall{display:flex;flex-wrap:wrap;gap:40px 36px}figure{margin:0;display:grid;gap:10px;width:min(360px,100%)}figcaption{font-weight:700}
+.ph{height:740px;background:var(--ground);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;scroll-margin:20px}
+.in{flex:1;min-height:0;padding:24px 20px 14px;display:flex;flex-direction:column;gap:14px}
+.ph h2{font-size:29px}.ph h3{font-size:21px}.m{color:var(--muted);font-size:16px}
+.hero{margin:-24px -20px 0;padding:24px 20px 22px;background:var(--s);display:grid;gap:8px;border-radius:0 0 34px 34px}
+.b{min-height:52px;padding:6px 18px;border:0;border-radius:26px;background:var(--c);color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.b.q{background:none;box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+.row{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 14px;border:0;border-radius:20px;background:#fff;text-align:left;text-decoration:none;width:100%}.row b{display:block}.row span{font-size:15px;color:var(--muted)}
+.opt{font-weight:700;background:var(--bg)}.dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--dc,var(--c))}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;padding:6px 8px 12px}nav a{min-height:54px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;border-radius:18px;padding-top:4px}nav a[aria-current]{background:var(--s);color:var(--c)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.max{display:grid;place-items:center;border:2px dashed var(--c);border-radius:24px;color:var(--c);font-weight:700;text-align:center;padding:10px}
+.end{margin-top:auto;display:grid;gap:10px}.pal{display:grid;gap:10px}.pal div{border-radius:20px;padding:14px 18px;color:#fff;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.note{max-width:900px;margin-top:32px;font-size:16px}
+.pic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--dc,var(--c));display:grid;place-items:center}.pic svg,.mk svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opt{min-height:80px}.opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--dc)}.opt span{display:block;font-weight:400;color:var(--ink)}
+.mk{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);background:#fff}.mk svg{width:20px;height:20px}.mk.ok{background:var(--c)}.mk.now{border-width:9px}
+.st{display:grid;gap:8px}.st .row{min-height:56px;padding:6px 12px}.tab{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tab .b{min-height:48px;padding:4px 8px}
+.ph h2{font-size:27px}.who{font-weight:700;color:var(--c)}
+.num{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.num button,.chips button{min-height:48px;border:2px solid var(--c);border-radius:24px;background:#fff;font-weight:700}.num button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--c);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:none;padding:3px;scrollbar-width:none}.chips button{flex:none;padding:0 14px}
+.kids{display:grid;gap:8px;overflow-y:auto;min-height:0;align-content:start;padding:3px}.kid{display:grid;grid-template-columns:40px 1fr 1fr;gap:8px;align-items:center;padding:10px;border-radius:20px;background:var(--bg,#fff)}.kid .pic{width:40px;height:40px}.kid .pic svg{width:24px;height:24px}.kid input,.kid select{width:100%;min-width:0;min-height:48px;border:2px solid var(--dc,#4C5F6A);border-radius:14px;background:#fff;padding:0 8px;font:inherit;font-size:16px;color:var(--ink)}.kid small{grid-column:2/4;font-size:15px}
+#bebes .in,#bebe .in{gap:10px}#bebe .hero{padding-bottom:14px}#bebe .st{gap:6px}#bebe .chips button,#bebe .tab .b{min-height:44px}#bebes h3{font-size:19px}.kid input{text-overflow:ellipsis}#bebes .end{flex:none}.b[aria-disabled=true]{background:#CBD7DD;color:var(--ink)}button.row .mk{pointer-events:none}.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<header class="top"><h1>InfanciaEC, bosquejo v05: mis bebés</h1>
+<p>Prueba con una familia de ejemplo, o cambia la cantidad y las edades en la pantalla 2. La etapa y el seguimiento se calculan con la edad.</p>
+<div class="et" id="et" role="group" aria-label="Familia de ejemplo"></div></header>
+<main class="wall" id="wall"></main>
+<section class="note"><h2>Alcance de este bosquejo</h2><p>Exploración previa al contrato, sin marca institucional. Nombres, fechas y registros ficticios. Los textos de salud, la frecuencia de controles y los plazos los debe validar el MTDH con la norma vigente. Lo que está entre corchetes está por definir. Audio, llamadas, guardado y búsqueda son maquetas. Kichwa es una función propuesta y Máximo tiene un espacio reservado.</p></section>
+<script>
+const E={
+e0:{n:'Embarazo',d:'Cuidarte y prepararte',c:'#7A3E6D',bg:'#F4E4F0',p:'<circle cx="11" cy="5" r="2.500"/><path d="M9 9v12M9 9c7 1 8 9 3 10v2"/>',b:'Mi embarazo',t:'Semana 24',k:['Prepara tus preguntas','Anótalas para tu próximo control'],y:['¿Cómo te sientes hoy?','Cuéntale a alguien de confianza'],
+s:[['ok','Control prenatal','Registrado en el centro de salud'],['ok','Control prenatal','Anotado por ti'],['now','Próximo control','Martes 8 de diciembre, 09:00'],['','Plan de parto','Por preparar']],
+m:[['ok','Señales de alarma','Ya las escuchaste'],['now','Cómo te sientes','Pregunta de esta semana'],['','Quién te acompaña','Por completar'],['','Lactancia','Por conocer']],mt:'Tu bienestar',
+a:['Señales de alarma','Alimentación','Plan de parto','Bienestar emocional','Prepararse para lactar'],l:['Señales de alarma','Hay señales que no pueden esperar. [LISTA VALIDADA POR EL MTDH]'],f:['Tu embarazo necesita un control más cercano','Asistir al control fue un buen paso.'],last:'Control prenatal',who:'tus controles',neg:'Esto no significa que no tengas controles.',cu:['Sigue cuidándote','[CONSEJO VALIDADO POR EL MTDH]']},
+e1:{n:'0 a 6 meses',d:'Recién nacido y posparto',c:'#8A5200',bg:'#FCEBCB',p:'<circle cx="12" cy="7" r="4"/><path d="M8 10c-4 4-2 9 4 12 6-3 8-8 4-12M8 11l8 7M16 11l-5 4"/>',b:'Emilia',t:'3 semanas',k:['Dale pecho cuando lo pida','Mira sus señales de hambre'],y:['Tu cuerpo también se recupera','Revisa tu próximo control posparto'],
+s:[['ok','Nacimiento','Registrado en el centro de salud'],['now','Primer mes','Martes 8 de diciembre, 09:00'],['','Segundo mes','Por agendar'],['','Tercer mes','Por agendar']],
+m:[['ok','Primeras 24 horas','Registrado en el centro de salud'],['ok','48 a 72 horas','Registrado en el centro de salud'],['ok','Días 7 a 14','Anotado por ti'],['now','Semana 6','Lunes 21 de diciembre']],mt:'Tu posparto',
+a:['Lactancia','Cuidado del recién nacido','Tu recuperación','Sueño seguro','Controles y vacunas'],l:['Señales de que tiene hambre','Busca el pecho, lleva las manos a la boca o mueve los labios. No hace falta esperar a que llore.'],f:['Emilia necesita un control más cercano','Asistir al control fue un buen paso.'],last:'Control de nacimiento'},
+e2:{n:'6 meses a 2 años',d:'Primeras comidas y pasos',c:'#1F6B4F',bg:'#DDF1E4',p:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 7V4M12 7V3M16 7V4"/>',b:'Emilia',t:'7 meses',k:['Ofrécele comida espesa','Dale tiempo para comer despacio'],y:['¿Pudiste descansar?','Encuentra apoyo para ti'],
+s:[['ok','6 meses','Registrado en el centro de salud'],['ok','7 meses','Anotado por ti desde el carnet'],['now','8 meses','Martes 29 de diciembre, 09:00'],['','10 meses','Por agendar']],
+m:[['ok','Lactancia','Conversado en el control'],['now','Cómo te sientes','Pregunta de esta semana'],['','Tu red de apoyo','Por completar'],['','Tu próximo control','[SEGÚN NORMA VIGENTE]']],mt:'Tu bienestar',
+a:['Primeras comidas','Lactancia','Juego y palabras','Higiene y agua segura','Controles y vacunas'],l:['Comida espesa, de a poquito','La comida no cae rápido de la cuchara. Dale despacio y mira sus señales de hambre y de llenura.'],f:['Emilia necesita un control más cercano','Asistir al control fue un buen paso.'],last:'Control de 7 meses'},
+e3:{n:'2 a 6 años',d:'Jugar, hablar y convivir',c:'#1F5F8B',bg:'#DCECF8',p:'<path d="M12 4 4 8v8l8 4 8-4V8zM4 8l8 4 8-4M12 12v8"/>',b:'Emilia',t:'3 años',k:['Cuéntale un cuento','Deja que imagine cómo termina'],y:['Criar también cansa','Encuentra apoyo para ti'],
+s:[['ok','2 años','Registrado en el centro de salud'],['ok','3 años','Anotado por ti desde el carnet'],['now','Próximo control','[SEGÚN NORMA VIGENTE]'],['','Desarrollo y lenguaje','Por conversar']],
+m:[['ok','Red de apoyo','Completado por ti'],['now','Cómo te sientes','Pregunta de esta semana'],['','Crianza sin violencia','Por conocer'],['','Tu próximo control','[SEGÚN NORMA VIGENTE]']],mt:'Tu bienestar',
+a:['Juego y lenguaje','Alimentación en familia','Emociones y límites','Preparación escolar','Controles y vacunas'],l:['Un cuento entre dos','Muéstrale un dibujo y pregúntale qué pasa. Espera su respuesta sin corregir.'],f:['Emilia necesita un control más cercano','Asistir al control fue un buen paso.'],last:'Control de 3 años'}};
+for(const k in E){const e=E[k];e.who??='los datos de Emilia';e.neg??='Esto no significa que no tenga controles.';e.cu??=['Sigue con sus cuidados','[CONSEJO VALIDADO POR EL MTDH]']}
+const I={Hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/>',Seguir:'<path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 14l3 3 5-6"/>',Aprender:'<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv13"/>',Ayuda:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2"/>'},G={Hoy:'hoy',Seguir:'bebe',Aprender:'aprender',Ayuda:'ayuda'};
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,heart='<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>';
+const pic=p=>`<i class="pic">${svg(p)}</i>`,ro=(i,a,s,h)=>`<${h?'a href="#'+h+'"':'div'} class="row">${i}<div><b>${a}</b><span>${s}</span></div></${h?'a':'div'}>`;
+const mk=s=>`<i class="mk ${s}" role="img" aria-label="${s=='ok'?'Hecho':s=='now'?'Próximo':'Pendiente'}">${s=='ok'?svg('<path d="m5 12 5 5 9-10"/>'):''}</i>`;
+const nav=a=>'<nav aria-label="Principal">'+Object.keys(G).map(k=>`<a href="#${G[k]}" ${k==a?'aria-current="page"':''}>${svg(I[k])}${k}</a>`).join('')+'</nav>';
+let N=0;const ph=(id,t,h,n)=>`<figure><figcaption>${++N}. ${t.replace(/^\d+\. /,'')}</figcaption><div class="ph" id="${id}"><div class="in">${h}</div>${n?nav(n):''}</div></figure>`;
+const hero=(a,b,c='')=>`<div class="hero"><p class="who">${c}</p><h2>${a}</h2><p>${b}</p></div>`;
+const tabs=(e,i)=>`<div class="tab"><a class="b ${i?'q':''}" href="#bebe" ${i?'':'aria-current="true"'}>${e.b=='Emilia'?'Controles':e.b}</a><a class="b ${i?'':'q'}" href="#tu" ${i?'aria-current="true"':''}>Para ti</a></div>`;
+const steps=l=>'<div class="st">'+l.map(v=>ro(mk(v[0]),v[1],v[2])).join('')+'</div>';
+function rest(k,e,w,C){return ''+
+ph('bebe',w?'3. Seguimiento del embarazo':'3. Seguimiento de la niña o el niño',hero(w?'Mi embarazo':'Emilia, '+e.t,e.sum,e.n)+C+tabs(e,0)+track(e.s)+'<p class="m">Toca un control para anotarlo.</p><div class="end"><a class="b q" href="#bebes">Editar mis bebés</a></div>','Seguir')+
+ph('tu','4. Seguimiento de la madre o quien cuida',hero(e.mt,'Solo tú decides qué compartir',e.para?'Para ti, '+e.para:'Para ti')+tabs(e,1)+steps(e.m)+'<div class="end"><a class="b" href="#ayuda">Necesito apoyo</a></div>','Seguir')+
+ph('sin','5. Cuando no se puede actualizar',hero('No pudimos actualizar '+e.who,e.neg)+'<p>Te mostramos lo último guardado en este teléfono, del 25 de noviembre a las 18:10.</p>'+(e.last?ro(mk('ok'),e.last,'Último control anotado'):'<p>Todavía no anotaste controles.</p>')+'<p class="m">No hace falta crear otro perfil.</p><div class="end"><button class="b">Intentar de nuevo</button><a class="b q" href="#ayuda">Pedir ayuda</a></div>','Seguir')+
+ph('aprender','6. Aprender, solo lo de esta etapa','<p class="who">'+e.n+'</p><h2>¿Qué quieres saber?</h2><button class="b q">Buscar con texto o voz</button>'+e.a.map(a=>ro(`<i class="mk ok">${svg('<path d="m8 5 10 7-10 7z"/>')}</i>`,a,'Audio y texto','escuchar')).join(''),'Aprender')+
+ph('escuchar','7. Escuchar con Máximo','<a href="#aprender">Volver a Aprender</a><h2>'+e.l[0]+'</h2><div class="max" style="height:190px">Espacio para Máximo</div><button class="b">Reproducir, 1 min</button><div class="tab"><button class="b q">Español</button><button class="b q">Kichwa</button></div><p>'+e.l[1]+'</p><div class="end"><button class="b q">Guardar sin conexión</button></div>','Aprender')+
+ph('cerca','8. Seguimiento sin culpa',hero(e.f[0],e.f[1]+' Ahora lo vemos en equipo.')+'<h3>Qué hacer ahora</h3>'+steps([['now','Pide una cita','[PLAZO QUE DEFINE EL MTDH]'],['',w?'Lleva tu carnet':'Lleva el carnet','También tus preguntas'],['',...e.cu]])+'<div class="end"><a class="b" href="#ayuda">Buscar un centro cercano</a><button class="b q">Escuchar</button></div>','Seguir')+
+ph('ayuda','9. Ayuda cerca, para los dos','<h2>'+(w?'¿Qué ayuda necesitas?':'¿Quién necesita ayuda?')+'</h2><button class="b" style="min-height:76px">Es una emergencia</button>'+(w?'':ro(pic(e.p),'Mi hija o mi hijo','Señales de alarma de esta etapa'))+ro(pic(heart),'Yo','Salud, ánimo o violencia')+'<h3>Cerca de ti</h3>'+ro(mk('now'),'[NOMBRE DEL CENTRO]','[DISTANCIA Y HORARIO]')+'<p class="m">También puedes buscar sin compartir tu ubicación.</p><div class="end"><button class="b q">Elegir mi parroquia</button></div>','Ayuda')}
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const stage=m=>m<6?'e1':m<24?'e2':'e3';
+const ageT=m=>m==0?'menos de 1 mes':m==1?'1 mes':m<24?m+' meses':(m/12)+' años';
+const AG={e1:[0,1,2,3,4,5],e2:Array.from({length:18},(_,i)=>i+6),e3:[24,36,48,60,72]};
+// Schedule pending confirmation with the current national norm.
+const CAL=[0,1,2,3,4,5,6,7,8,10,12,15,18,21,24];
+const X=[['Liliana: María Paz y José Martín',{a:'Liliana',k:[{m:3,n:'María Paz',d:[0,1,2]},{m:24,n:'José Martín',d:[21]}]}],['Un bebé de 3 meses',{k:[{m:3,n:'Luna',d:[0,1,2]}]}],['Dos: 8 meses y 3 años',{k:[{m:8,n:'Luna',d:[6,7]},{m:36,n:'Inti',d:[24]}]}],['Gemelos recién nacidos',{k:[{m:0,n:'Luna',d:[]},{m:0,n:'Sol',d:[]}]}],['Embarazo y 2 años',{p:1,k:[{m:24,n:'Inti',d:[]}]}],['Cuatro hijos',{k:[{m:1,n:'',d:[]},{m:14,n:'',d:[]},{m:36,n:'',d:[]},{m:60,n:'',d:[]}]}],['Primer uso',{k:[]}]];
+let S;const full=()=>S.k.every(c=>c.m!=null)&&(S.p||S.k.length);
+const label=(c,i)=>esc(c.n||'Bebé '+(i+1));
+const profiles=()=>[...(S.p?[{w:1,e:'e0',l:'Embarazo'}]:[]),...S.k.map((c,i)=>({c,i,l:label(c,i),e:c.m==null?null:stage(c.m)})).filter(p=>p.e)];
+const track=l=>'<div class="st">'+l.map(v=>v[3]==null?ro(mk(v[0]),v[1],v[2]):`<button class="row" data-a="done" data-v="${v[3]}" aria-pressed="${v[0]=='ok'}">${mk(v[0])}<div><b>${v[1]}</b><span>${v[2]}</span></div></button>`).join('')+'</div>';
+function eff(p){const e=JSON.parse(JSON.stringify(E[p.e]));if(p.w){e.sum='Semana 24, dato de ejemplo';return e}
+const{m,d}=p.c,nm=v=>v==0?'Recién nacido':v==1?'Control del mes 1':v<24?'Control de los '+v+' meses':'Control de los '+v/12+' años';
+e.t=ageT(m);
+if(m<=24){const past=CAL.filter(v=>v<=m).slice(-2),next=CAL.filter(v=>v>m).slice(0,4-past.length);e.s=[...past.map(v=>[d.includes(v)?'ok':'',nm(v),d.includes(v)?'Anotado por ti':'¿Ya lo hizo? Anótalo',v]),...next.map((v,i)=>[i?'':'now',nm(v),i?'Más adelante':'El siguiente'])];if(m==24)e.s.push(['','Próximo control','[SEGÚN NORMA VIGENTE]'])}
+else e.s=[[d.includes(24)?'ok':'',nm(24),d.includes(24)?'Anotado por ti':'¿Ya lo hizo? Anótalo',24],['now','Próximo control','[SEGÚN NORMA VIGENTE]'],['','Desarrollo y lenguaje','Por conversar']];
+if(S.a)e.para=esc(S.a);const mx=Math.max(...d,-1);e.last=mx<0?'':nm(mx);const c=e.s.filter(v=>v[3]!=null);e.sum=c.length?c.filter(v=>v[0]=='ok').length+' de '+c.length+' controles recientes anotados':'';
+if(m>1&&m<6){e.d='Sonrisas y descubrimientos';e.a[1]='Cuidado del bebé';e.a[2]='Tu bienestar';e.a[3]='Sueño seguro'}
+if(m>=12&&m<24){e.d='Primeros pasos y palabras';e.k=['Comparte la comida familiar','Siéntense a comer sin pantallas'];e.l=['Comer en familia','Ofrécele lo que come la familia, cortado y blando. Mira sus señales de hambre y de llenura.'];e.a[0]='Comer en familia'}
+const y=Math.min(...S.k.filter(c=>c.m!=null).map(c=>c.m));
+if(y==0&&!S.no){e.mt='Tu posparto';e.m=[['','Primeras 24 horas','Contacto de salud'],['','48 a 72 horas','Contacto de salud'],['','Días 7 a 14','Contacto de salud'],['','Semana 6','Contacto de salud']]}
+else if(y==1&&!S.no){e.mt='Tu posparto';e.m=[['now','Control de la semana 6','Si diste a luz'],['','Cómo te sientes','Pregunta de esta semana'],['','Tu red de apoyo','Por completar']]}
+else{e.mt='Tu bienestar';e.m=E.e2.m.slice(1);e.y=['¿Pudiste descansar?','Encuentra apoyo para ti']}
+return e}
+function render(go){const P=profiles(),ok=full();S.i=Math.min(S.i||0,Math.max(0,P.length-1));const p=P[S.i],k=p?p.e:S.s||'e2';document.documentElement.dataset.etapa=k;N=0;
+let h=ph('inicio','Catálogo por etapa','<h2>¿En qué etapa están?</h2><p class="m">Toca una para empezar. Luego puedes sumar más.</p>'+Object.keys(E).map(i=>`<button class="row opt" data-a="etapa" data-v="${i}" style="--bg:${E[i].bg};--dc:${E[i].c}">${pic(E[i].p)}<div>${E[i].n}<span>${E[i].d}</span></div></button>`).join('')+'<div class="end"><button class="b q">Escuchar las opciones</button><a class="b q" href="#bebes">Tengo más de uno</a></div>')+
+ph('bebes','Nueva: mis bebés, en una sola pantalla','<h2>Mis bebés</h2><h3 id="cq">¿Cuántos tienes?</h3><div class="num" role="group" aria-labelledby="cq">'+[0,1,2,3,4].map(n=>`<button data-a="num" data-v="${n}" aria-pressed="${S.k.length==n}">${n}</button>`).join('')+'</div><div class="kids">'+S.k.map((c,i)=>{const e=c.m==null?null:stage(c.m);return `<div class="kid" style="${e?`--bg:${E[e].bg};--dc:${E[e].c}`:''}"><i class="pic" ${e?'':'style="--dc:#4C5F6A"'}>${svg(e?E[e].p:'<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>')}</i><label><span class="hid">Nombre o apodo del bebé ${i+1}, opcional</span><input data-n="${i}" value="${esc(c.n||'')}" placeholder="Bebé ${i+1}" maxlength="14" autocomplete="off"></label><label><span class="hid">Edad del bebé ${i+1}</span><select data-m="${i}"><option value="">¿Edad?</option>${Object.keys(AG).map(g=>`<optgroup label="${E[g].n}">${AG[g].map(m=>`<option value="${m}" ${c.m===m?'selected':''}>${ageT(m)}</option>`).join('')}</optgroup>`).join('')}</select></label>${S.k.length<4?`<small>${e?'Etapa: '+E[e].n:'Elige su edad'}</small>`:''}</div>`}).join('')+'</div><div class="end">'+`<button class="row opt" data-a="emb" data-v="1" aria-pressed="${!!S.p}" style="--bg:#F4E4F0;--dc:#7A3E6D;min-height:60px">${pic(E.e0.p)}<div>${S.p?'Estoy embarazada ✓':'También estoy embarazada'}</div></button><button class="b" data-a="listo" data-v="1" aria-disabled="${!ok}">${ok?'Listo':S.k.length?'Falta elegir la edad':'Elige cuántos'}</button></div>`);
+if(p&&ok){const e=eff(p),w=!!p.w,nm=p.l,ch=id=>P.length>1?`<div class="chips" role="group" aria-label="Cambiar de perfil">${P.map((q,j)=>`<button data-a="ver" data-v="${j}" data-w="${id}" aria-pressed="${j==S.i}">${q.l}</button>`).join('')}</div>`:'';
+h+=(ph('hoy','Hoy, para cada bebé',hero(w?e.t:'Emilia, '+e.t,e.d,S.a?'Hola, '+esc(S.a)+' · '+e.n:e.n)+ch('hoy')+'<h3>'+(w?'Para tu embarazo':'Para Emilia')+'</h3>'+ro(pic(e.p),e.k[0],e.k[1],'escuchar')+'<h3>Para ti</h3>'+ro(pic(heart),e.y[0],e.y[1],'tu')+'<div class="end"><a class="b" href="#escuchar">Escuchar en 1 minuto</a></div>','Hoy')+rest(k,e,w,ch('bebe'))).replaceAll('Emilia',()=>nm);
+if(e.mt=='Tu posparto')h=h.replace('<a class="b" href="#ayuda">Necesito apoyo</a>',x=>x+'<button class="b q" data-a="no" data-v="1">No di a luz, no mostrar</button>')}
+document.getElementById('wall').innerHTML=h;if(go)document.getElementById(go)?.scrollIntoView()}
+function load(j){S=JSON.parse(JSON.stringify(X[j][1]));S.i=0;document.querySelectorAll('#et button').forEach((b,n)=>b.setAttribute('aria-pressed',n==j));render()}
+const set=load;document.getElementById('et').innerHTML=X.map((c,j)=>`<button data-a="caso" data-v="${j}">${c[0]}</button>`).join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.getAttribute('aria-disabled')=='true')return;const{a,v,w}=b.dataset;let go;if(a=='caso')return load(+v);
+if(a=='etapa'){S.s=v;if(v=='e0')S.p=1;else if(!S.k.length)S.k.push({m:null,n:'',d:[]});go='bebes'}
+if(a=='num'){while(S.k.length<+v)S.k.push({m:null,n:'',d:[]});S.k.length=+v}
+if(a=='emb'){S.p=S.p?0:1}if(a=='listo')go='hoy';if(a=='ver')S.i=+v;if(a=='no')S.no=1;
+if(a=='done'){const d=profiles()[S.i].c.d,n=+v,i=d.indexOf(n);i<0?d.push(n):d.splice(i,1)}
+if('num emb etapa'.split(' ').includes(a))document.querySelectorAll('#et button').forEach(q=>q.setAttribute('aria-pressed',false));
+render(go);document.querySelector(`#wall [data-a="${a}"][data-v="${v}"]${w?`[data-w="${w}"]`:''}`)?.focus({preventScroll:true})});
+document.addEventListener('change',ev=>{const t=ev.target,{m,n}=t.dataset;if(m!=null){const c=S.k[m],v=t.value===''?null:+t.value;c.m=v;c.d=v==null?[]:c.d.filter(q=>q<=v)}else if(n!=null)S.k[n].n=t.value.trim();else return;const f=m!=null?`[data-m="${m}"]`:null;render();if(f)document.querySelector('#wall '+f).focus({preventScroll:true})});
+load(0);
+</script>
+</body>
+</html>

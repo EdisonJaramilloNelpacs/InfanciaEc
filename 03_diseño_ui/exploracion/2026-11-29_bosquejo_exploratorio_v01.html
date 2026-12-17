@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-etapa="e2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfanciaEC, bosquejo exploratorio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: wall of phones; one stage colour drives every screen. */
+:root{--ink:#1E2F3A;--muted:#4C5F6A;--ground:#F6F9FA;--line:#CBD7DD;--display:'Baloo 2','Trebuchet MS',sans-serif;--body:'Nunito Sans','Segoe UI',sans-serif;--c:#1F6B4F;--s:#DDF1E4}
+[data-etapa=e0]{--c:#7A3E6D;--s:#F4E4F0}[data-etapa=e1]{--c:#8A5200;--s:#FCEBCB}[data-etapa=e2]{--c:#1F6B4F;--s:#DDF1E4}[data-etapa=e3]{--c:#1F5F8B;--s:#DCECF8}
+*{box-sizing:border-box}body{margin:0;padding:32px max(16px,3vw);background:#E6EDF0;color:var(--ink);font:400 17px/1.4 var(--body)}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:grid;gap:12px;max-width:1000px;margin-bottom:28px}.top h1{font-size:40px}
+.et{display:flex;flex-wrap:wrap;gap:8px}.et button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:24px;background:#fff;font-weight:700}.et button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.wall{display:flex;flex-wrap:wrap;gap:40px 36px}figure{margin:0;display:grid;gap:10px;width:min(360px,100%)}figcaption{font-weight:700}
+.ph{height:740px;background:var(--ground);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;scroll-margin:20px}
+.in{flex:1;min-height:0;padding:24px 20px 14px;display:flex;flex-direction:column;gap:14px}
+.ph h2{font-size:29px}.ph h3{font-size:21px}.m{color:var(--muted);font-size:16px}
+.hero{margin:-24px -20px 0;padding:24px 20px 22px;background:var(--s);display:grid;gap:8px;border-radius:0 0 34px 34px}
+.b{min-height:52px;padding:6px 18px;border:0;border-radius:26px;background:var(--c);color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.b.q{background:none;box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+.row{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 14px;border:0;border-radius:20px;background:#fff;text-align:left;text-decoration:none;width:100%}.row b{display:block}.row span{font-size:15px;color:var(--muted)}
+.opt{font-weight:700;background:var(--bg)}.dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--dc,var(--c))}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;padding:6px 8px 12px}nav a{min-height:54px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;border-radius:18px;padding-top:4px}nav a[aria-current]{background:var(--s);color:var(--c)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.max{display:grid;place-items:center;border:2px dashed var(--c);border-radius:24px;color:var(--c);font-weight:700;text-align:center;padding:10px}
+.end{margin-top:auto;display:grid;gap:10px}.pal{display:grid;gap:10px}.pal div{border-radius:20px;padding:14px 18px;color:#fff;display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.note{max-width:900px;margin-top:32px;font-size:16px}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>InfanciaEC, bosquejo exploratorio</h1>
+<p>Toca una etapa: el color, la bienvenida y el paso de hoy cambian. El resto de las pantallas muestra un ejemplo de 6 meses a 2 años.</p>
+<div class="et" id="et" role="group" aria-label="Etapa"><button data-e="e0">Embarazo</button><button data-e="e1">0 a 6 meses</button><button data-e="e2">6 meses a 2 años</button><button data-e="e3">2 a 6 años</button></div>
+</header>
+<main class="wall" id="wall"></main>
+<section class="note"><h2>Alcance de este bosquejo</h2><p>Exploración previa al contrato, sin marca institucional. Nombres y datos ficticios. Los textos de salud son ejemplos y los debe validar el MTDH. Kichwa es una función propuesta y Máximo tiene un espacio reservado. Los botones de audio, llamada y búsqueda son maquetas.</p></section>
+<script>
+const I={Hoy:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/>','Mi bebé':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',Aprender:'<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv13"/>',Ayuda:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2"/>'};
+const T={Hoy:'hoy','Mi bebé':'bebe',Aprender:'aprender',Ayuda:'ayuda'};
+const nav=a=>'<nav aria-label="Principal">'+Object.keys(T).map(k=>`<a href="#${T[k]}" ${k===a?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${k}</a>`).join('')+'</nav>';
+const ph=(id,t,h,n)=>`<figure><figcaption>${t}</figcaption><div class="ph" id="${id}"><div class="in">${h}</div>${n?nav(n):''}</div></figure>`;
+const opt=(e,t,c,bg)=>`<button class="row opt" data-e="${e}" data-go="hoy" style="--bg:${bg};--dc:${c}"><i class="dot"></i>${t}</button>`;
+const abrazo='<svg viewBox="0 0 320 150" role="img" aria-label="Una persona adulta abraza a un bebé"><path d="M30 150a130 130 0 0 1 260 0z" fill="var(--s)"/><circle cx="142" cy="50" r="29" fill="#8C5A3C"/><path d="M113 50a29 29 0 0 1 58 0c-17-6-40-6-58 0z" fill="#1E2F3A"/><path d="M74 150c0-46 28-70 70-70s72 24 72 70z" fill="var(--c)"/><path d="M126 150c0-28 20-42 48-42s48 14 48 42z" fill="#fff"/><circle cx="180" cy="98" r="22" fill="#A9714E"/><path d="M106 130c22 18 64 20 98 2" fill="none" stroke="#8C5A3C" stroke-width="16" stroke-linecap="round"/></svg>';
+document.getElementById('wall').innerHTML=
+ph('inicio','1. Bienvenida sin cuenta obligatoria',abrazo+'<h2>¿A quién cuidamos hoy?</h2><p class="m">Elige una etapa. No necesitas crear una cuenta.</p>'+opt('e0','Estoy embarazada','#7A3E6D','#F4E4F0')+opt('e1','Bebé de 0 a 6 meses','#8A5200','#FCEBCB')+opt('e2','De 6 meses a 2 años','#1F6B4F','#DDF1E4')+opt('e3','De 2 a 6 años','#1F5F8B','#DCECF8')+'<div class="end"><button class="b">Escuchar esta pantalla</button><a class="b q" href="#bebe">Ya tengo cuenta</a></div>')+
+ph('hoy','2. Hoy, según la etapa','<div class="hero"><p id="hs"></p><h2 id="ht"></h2></div><h3>Tu paso de hoy</h3><p id="hp"></p><button class="b" data-go="escuchar">Escuchar en 1 minuto</button><a class="row" href="#bebe"><i class="dot"></i><div><b>Próximo control</b><span>Martes 8 de diciembre, 09:00</span></div></a><a class="row" href="#ayuda"><i class="dot"></i><div><b>¿Y tú, cómo estás?</b><span>Encuentra apoyo para quien cuida</span></div></a>','Hoy')+
+ph('bebe','3. Mi bebé, con historial visible','<div class="hero"><h2>Emilia, 7 meses</h2><p>Actualizado hoy a las 08:30</p></div><h3>Sus controles</h3><div class="row"><i class="dot"></i><div><b>6 meses</b><span>Registrado en el centro de salud</span></div></div><div class="row"><i class="dot"></i><div><b>4 meses</b><span>Anotado por ti desde el carnet</span></div></div><div class="row"><i class="dot"></i><div><b>2 meses</b><span>Registrado en el centro de salud</span></div></div><div class="end"><button class="b">Anotar un control</button><a class="b q" href="#sin">Ver estado sin actualizar</a></div>','Mi bebé')+
+ph('sin','4. Cuando no se puede actualizar','<div class="hero"><h2>No pudimos actualizar los datos de Emilia</h2><p>Esto no significa que no tenga controles.</p></div><p>Te mostramos lo último guardado en este teléfono, del 25 de noviembre a las 18:10.</p><div class="row"><i class="dot"></i><div><b>6 meses</b><span>Último control guardado</span></div></div><p class="m">No hace falta crear otro perfil.</p><div class="end"><button class="b">Intentar de nuevo</button><a class="b q" href="#ayuda">Pedir ayuda</a></div>','Mi bebé')+
+ph('aprender','5. Aprender','<h2>¿Qué quieres saber?</h2><label for="q">Busca un tema</label><input id="q" type="search" placeholder="Por ejemplo, primeras comidas" style="min-height:52px;border:2px solid var(--muted);border-radius:26px;padding:0 18px;background:#fff;width:100%"><h3>Para esta etapa</h3>'+['Primeras comidas','Lactancia','Juego y palabras','Higiene y agua segura','Controles y vacunas'].map(x=>`<a class="row" href="#escuchar"><i class="dot"></i><div><b>${x}</b><span>Audio y texto</span></div></a>`).join(''),'Aprender')+
+ph('escuchar','6. Escuchar con Máximo','<a href="#aprender">Volver a Aprender</a><h2>Comida espesa, de a poquito</h2><div class="max" style="height:190px">Espacio para Máximo</div><button class="b">Reproducir, 1 min</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="b q" aria-pressed="true">Español</button><button class="b q">Kichwa</button></div><p>La comida no cae rápido de la cuchara. Dale despacio y mira sus señales de hambre y de llenura.</p><div class="end"><button class="b q">Guardar sin conexión</button></div>','Aprender')+
+ph('seguimiento','7. Seguimiento sin culpa','<div class="hero"><h2>Emilia necesita un control más cercano</h2><p>Traerla al control fue un buen paso. Ahora lo vemos en equipo.</p></div><h3>Qué hacer ahora</h3><div class="row"><i class="dot"></i><div><b>Pide una cita</b><span>[PLAZO QUE DEFINE EL MTDH]</span></div></div><div class="row"><i class="dot"></i><div><b>Lleva el carnet</b><span>También tus preguntas</span></div></div><div class="row"><i class="dot"></i><div><b>Sigue cuidándola</b><span>[CONSEJO VALIDADO POR EL MTDH]</span></div></div><div class="end"><a class="b" href="#ayuda">Buscar un centro cercano</a><button class="b q">Escuchar</button></div>','Mi bebé')+
+ph('ayuda','8. Ayuda cerca','<h2>¿Qué ayuda necesitas?</h2><button class="b">Es una emergencia</button><svg viewBox="0 0 320 150" role="img" aria-label="Mapa esquemático con un centro cercano" style="border-radius:24px;background:var(--s)"><path d="M0 100 320 50M90 0l40 150M230 0l-30 150" stroke="#fff" stroke-width="14"/><path d="M165 112s26-22 26-46a26 26 0 0 0-52 0c0 24 26 46 26 46z" fill="var(--c)"/><circle cx="165" cy="66" r="9" fill="#fff"/></svg><div class="row"><i class="dot"></i><div><b>[NOMBRE DEL CENTRO]</b><span>[DISTANCIA Y HORARIO]</span></div></div><p class="m">También puedes buscar sin compartir tu ubicación.</p><div class="end"><button class="b q">Elegir mi parroquia</button><button class="b q">Apoyo para quien cuida</button></div>','Ayuda')+
+'<figure><figcaption>Color por etapa</figcaption><div class="pal"><div style="background:#7A3E6D">Embarazo<span>Ciruela</span></div><div style="background:#8A5200">0 a 6 meses<span>Miel</span></div><div style="background:#1F6B4F">6 meses a 2 años<span>Hoja</span></div><div style="background:#1F5F8B">2 a 6 años<span>Cielo</span></div></div></figure>';
+const S={e0:['Para ti y tu bebé','Semana 24, vamos juntas','Prepara tus preguntas para el próximo control prenatal.'],e1:['Para cuidar a Emilia','Hoy cumple 3 meses','Sigue con leche materna y mira sus señales de hambre.'],e2:['Para cuidar a Emilia','Ya tiene 7 meses','Ofrécele comida espesa, no líquida, y acompáñala a comer despacio.'],e3:['Para cuidar a Emilia','Ya tiene 3 años','Cuéntale un cuento y deja que imagine cómo termina.']};
+function set(e){document.documentElement.dataset.etapa=e;['hs','ht','hp'].forEach((k,i)=>document.getElementById(k).textContent=S[e][i]);document.querySelectorAll('#et button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e))}
+document.addEventListener('click',v=>{const b=v.target.closest('[data-e],[data-go]');if(!b||b===document.documentElement)return;if(b.dataset.e)set(b.dataset.e);if(b.dataset.go)document.getElementById(b.dataset.go).scrollIntoView()});
+set('e2');
+</script>
+</body>
+</html>

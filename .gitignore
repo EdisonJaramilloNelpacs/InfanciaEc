@@ -1,0 +1,26 @@
+# Datos personales de participantes (LOPDP) – nunca versionar
+**/datos_personales/
+**/consentimientos/
+**/grabaciones/
+*.mp4
+*.mov
+*.m4a
+*.wav
+
+# Fuentes 3D y exportaciones pesadas (guardar en almacenamiento compartido)
+*.blend
+*.blend1
+*.fbx
+*.c4d
+*.ma
+*.mb
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/
+.idea/
+node_modules/
