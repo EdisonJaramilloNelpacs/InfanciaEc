@@ -1,0 +1,2606 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<h:html xmlns="http://www.w3.org/2002/xforms" xmlns:h="http://www.w3.org/1999/xhtml" xmlns:jr="http://openrosa.org/javarosa" xmlns:orx="http://openrosa.org/xforms" xmlns:odk="http://www.opendatakit.org/xforms" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ev="http://www.w3.org/2001/xml-events">
+  <h:head>
+    <h:title>InfanciaEc. Encuesta a familias v04</h:title>
+    <model odk:xforms-version="1.0.0">
+      <instance>
+        <data id="infanciaec_familias_v04" version="2026122201">
+          <previo/>
+          <introduccion/>
+          <P0/>
+          <P1/>
+          <P2/>
+          <P3/>
+          <sin_consentir/>
+          <fuera_perfil/>
+          <seleccion>
+            <elegir/>
+            <unidad/>
+            <F1/>
+            <edad_pendiente/>
+          </seleccion>
+          <tramo/>
+          <operacion>
+            <fase/>
+            <folio/>
+            <fecha/>
+            <equipo/>
+            <localidad/>
+            <turno/>
+            <canal/>
+            <idioma/>
+            <idioma_otro/>
+          </operacion>
+          <perfil>
+            <F2/>
+            <F3a/>
+            <F3b/>
+            <F4/>
+            <F4_otro/>
+            <F5/>
+            <F6/>
+            <F6_otro/>
+            <F7/>
+            <F8/>
+            <F8_otro/>
+            <F9/>
+            <F9_otro/>
+          </perfil>
+          <experiencia>
+            <I1/>
+            <I2/>
+            <I2_otro/>
+            <I3/>
+            <I4/>
+            <I4_otro/>
+            <I5/>
+            <I6/>
+            <I7/>
+            <I7_otro/>
+            <I8/>
+            <I8_otro/>
+            <I9/>
+            <I9_otro/>
+          </experiencia>
+          <modulos>
+            <D0/>
+            <D1/>
+            <D2/>
+            <D2_otro/>
+            <D3/>
+            <D3_otro/>
+            <D4/>
+            <D4_otro/>
+            <D5/>
+            <D6/>
+            <D6_otro/>
+            <D7/>
+            <D8/>
+            <D8_otro/>
+          </modulos>
+          <contenidos>
+            <recuerdo/>
+            <C0/>
+            <revisar_fecha/>
+            <C1/>
+            <C2/>
+            <C3/>
+            <C4/>
+            <C4_otro/>
+            <C5/>
+            <C5_otro/>
+            <C6/>
+            <C6_otro/>
+          </contenidos>
+          <preferencias>
+            <presentacion/>
+            <N1/>
+            <N1_otro/>
+            <N2/>
+            <N3/>
+            <N4/>
+            <N4_otro/>
+            <N5/>
+            <N5_otro/>
+            <N6/>
+            <N6_otro/>
+            <I10/>
+          </preferencias>
+          <edad_a>
+            <A1/>
+            <A1_otro/>
+            <A2/>
+            <A2_otro/>
+            <A3/>
+            <A3_otro/>
+          </edad_a>
+          <edad_b>
+            <B1/>
+            <B1_otro/>
+            <B2/>
+            <B2_otro/>
+            <B3/>
+            <B3_otro/>
+          </edad_b>
+          <edad_c>
+            <G1/>
+            <G1_otro/>
+            <G2/>
+            <G2_otro/>
+            <G3/>
+            <G3_otro/>
+          </edad_c>
+          <cierre/>
+          <prueba>
+            <permiso_e/>
+            <ejercicio>
+              <apoyo_e/>
+              <tarjeta_1/>
+              <E1/>
+              <tarjeta_2/>
+              <E2/>
+              <E3/>
+              <E4/>
+              <E5/>
+              <E5_otro/>
+              <puntaje_e1/>
+            </ejercicio>
+          </prueba>
+          <estado/>
+          <cierre_equipo/>
+          <meta>
+            <instanceID/>
+            <instanceName/>
+          </meta>
+        </data>
+      </instance>
+      <instance id="temasprioritarios">
+        <root>
+          <item>
+            <name>alimentacion</name>
+            <label>Alimentación familiar</label>
+          </item>
+          <item>
+            <name>lactancia</name>
+            <label>Lactancia materna</label>
+          </item>
+          <item>
+            <name>complementaria</name>
+            <label>Alimentación complementaria</label>
+          </item>
+          <item>
+            <name>higiene</name>
+            <label>Higiene</label>
+          </item>
+          <item>
+            <name>agua</name>
+            <label>Agua segura</label>
+          </item>
+          <item>
+            <name>controles</name>
+            <label>Controles de salud</label>
+          </item>
+          <item>
+            <name>vacunas</name>
+            <label>Vacunación</label>
+          </item>
+          <item>
+            <name>juego</name>
+            <label>Estimulación y juego</label>
+          </item>
+          <item>
+            <name>desarrollo</name>
+            <label>Desarrollo infantil y lenguaje</label>
+          </item>
+          <item>
+            <name>crianza</name>
+            <label>Crianza y convivencia</label>
+          </item>
+          <item>
+            <name>otro</name>
+            <label>Otro tema</label>
+          </item>
+          <item>
+            <name>sin_pref</name>
+            <label>Sin preferencia</label>
+          </item>
+          <item>
+            <name>nr</name>
+            <label>Prefiero no responder</label>
+          </item>
+        </root>
+      </instance>
+      <bind nodeset="/data/previo" type="string" readonly="true()"/>
+      <bind nodeset="/data/introduccion" type="string" readonly="true()"/>
+      <bind nodeset="/data/P0" type="select1" required="true()"/>
+      <bind nodeset="/data/P1" type="select1" required="true()" relevant="/data/P0 = 'si'"/>
+      <bind nodeset="/data/P2" type="select1" required="true()" relevant="/data/P0 = 'si' and /data/P1 = 'si'"/>
+      <bind nodeset="/data/P3" type="select1" required="true()" relevant="/data/P0 = 'si' and /data/P1 = 'si' and /data/P2 = 'si'"/>
+      <bind nodeset="/data/sin_consentir" type="string" relevant="/data/P0 = 'no'" readonly="true()"/>
+      <bind nodeset="/data/fuera_perfil" type="string" relevant="/data/P0 = 'si' and ((/data/P1 != '' and /data/P1 != 'si') or (/data/P2 != '' and /data/P2 != 'si') or (/data/P3 != '' and /data/P3 != 'si'))" readonly="true()"/>
+      <bind nodeset="/data/seleccion" relevant="/data/P0 = 'si' and /data/P1 = 'si' and /data/P2 = 'si' and /data/P3 = 'si'"/>
+      <bind nodeset="/data/seleccion/elegir" type="string" readonly="true()"/>
+      <bind nodeset="/data/seleccion/unidad" type="select1" required="true()"/>
+      <bind nodeset="/data/seleccion/F1" type="int" required="true()" relevant="/data/seleccion/unidad = 'meses' or /data/seleccion/unidad = 'anios'" constraint="(/data/seleccion/unidad = 'meses' and . &gt;= 0 and . &lt;= 35) or (/data/seleccion/unidad = 'anios' and . &gt;= 3 and . &lt;= 6)" jr:constraintMsg="Verifique la unidad. Se aceptan de 0 a 35 meses o de 3 a 6 años. Con 7 años o más, revise P3."/>
+      <bind nodeset="/data/seleccion/edad_pendiente" type="string" relevant="/data/seleccion/unidad = 'ns' or /data/seleccion/unidad = 'nr'" readonly="true()"/>
+      <bind nodeset="/data/tramo" type="string" calculate="if((/data/P0 = 'si' and /data/P1 = 'si' and /data/P2 = 'si' and /data/P3 = 'si') and /data/seleccion/F1 != '', if(/data/seleccion/unidad = 'anios', 'C', if(/data/seleccion/unidad = 'meses', if(/data/seleccion/F1 &lt; 24, 'A', 'B'), '')), '')" readonly="true()"/>
+      <bind nodeset="/data/operacion" relevant="/data/tramo != ''"/>
+      <bind nodeset="/data/operacion/fase" type="select1" required="true()"/>
+      <bind nodeset="/data/operacion/folio" type="string" required="true()" constraint="regex(., '^[A-Za-z][A-Za-z0-9_-]{3,23}$')" jr:constraintMsg="Use de 4 a 24 caracteres. Empiece por una letra y continúe con letras, números o guiones."/>
+      <bind nodeset="/data/operacion/fecha" type="date" required="true()" constraint=". &lt;= today()" jr:constraintMsg="Revise la fecha del equipo. La entrevista no puede ser posterior a hoy."/>
+      <bind nodeset="/data/operacion/equipo" type="string" required="true()" constraint="regex(., '^[A-Za-z0-9_-]{1,16}$')" jr:constraintMsg="Use letras, números o guiones, hasta 16 caracteres."/>
+      <bind nodeset="/data/operacion/localidad" type="string" required="true()" constraint="regex(., '^[A-Za-z0-9_-]{1,16}$')" jr:constraintMsg="Use letras, números o guiones, hasta 16 caracteres."/>
+      <bind nodeset="/data/operacion/turno" type="string" required="true()" constraint="regex(., '^[A-Za-z0-9_-]{1,16}$')" jr:constraintMsg="Use letras, números o guiones, hasta 16 caracteres."/>
+      <bind nodeset="/data/operacion/canal" type="select1" required="true()"/>
+      <bind nodeset="/data/operacion/idioma" type="select1" required="true()"/>
+      <bind nodeset="/data/operacion/idioma_otro" type="string" relevant="/data/operacion/idioma = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/perfil" relevant="/data/tramo != ''"/>
+      <bind nodeset="/data/perfil/F2" type="select1"/>
+      <bind nodeset="/data/perfil/F3a" type="select1"/>
+      <bind nodeset="/data/perfil/F3b" type="select1"/>
+      <bind nodeset="/data/perfil/F4" type="select" constraint="(count-selected(.) = 1 or not(selected(., 'ns') or selected(., 'nr')))" jr:constraintMsg="Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/perfil/F4_otro" type="string" relevant="selected(/data/perfil/F4, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/perfil/F5" type="select1"/>
+      <bind nodeset="/data/perfil/F6" type="select1"/>
+      <bind nodeset="/data/perfil/F6_otro" type="string" relevant="/data/perfil/F6 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/perfil/F7" type="select1"/>
+      <bind nodeset="/data/perfil/F8" type="select" constraint="(count-selected(.) = 1 or not(selected(., 'ninguna') or selected(., 'ns') or selected(., 'nr')))" jr:constraintMsg="Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/perfil/F8_otro" type="string" relevant="selected(/data/perfil/F8, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/perfil/F9" type="select" constraint="(count-selected(.) = 1 or not(selected(., 'ninguno') or selected(., 'ns') or selected(., 'nr')))" jr:constraintMsg="Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/perfil/F9_otro" type="string" relevant="selected(/data/perfil/F9, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/experiencia" relevant="/data/tramo != ''"/>
+      <bind nodeset="/data/experiencia/I1" type="select1"/>
+      <bind nodeset="/data/experiencia/I2" type="select1" relevant="(/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') or /data/experiencia/I1 = '3'"/>
+      <bind nodeset="/data/experiencia/I2_otro" type="string" relevant="((/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') or /data/experiencia/I1 = '3') and /data/experiencia/I2 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/experiencia/I3" type="select1" relevant="/data/experiencia/I1 = '1'"/>
+      <bind nodeset="/data/experiencia/I4" type="select1" relevant="(/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2')"/>
+      <bind nodeset="/data/experiencia/I4_otro" type="string" relevant="(/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') and /data/experiencia/I4 = '9'"/>
+      <bind nodeset="/data/experiencia/I5" type="select1" relevant="(/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') and number(/data/experiencia/I4) &gt;= 1 and number(/data/experiencia/I4) &lt;= 9"/>
+      <bind nodeset="/data/experiencia/I6" type="select1" relevant="(/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') and number(/data/experiencia/I4) &gt;= 1 and number(/data/experiencia/I4) &lt;= 9"/>
+      <bind nodeset="/data/experiencia/I7" type="select" relevant="(/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') and number(/data/experiencia/I4) &gt;= 1 and number(/data/experiencia/I4) &lt;= 9" constraint="(count-selected(.) = 1 or not(selected(., 'ninguno') or selected(., 'ns') or selected(., 'nr')))" jr:constraintMsg="Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/experiencia/I7_otro" type="string" relevant="((/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2') and number(/data/experiencia/I4) &gt;= 1 and number(/data/experiencia/I4) &lt;= 9) and selected(/data/experiencia/I7, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/experiencia/I8" type="select1" relevant="/data/experiencia/I1 = '2'"/>
+      <bind nodeset="/data/experiencia/I8_otro" type="string" relevant="(/data/experiencia/I1 = '2') and /data/experiencia/I8 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/experiencia/I9" type="select1" relevant="/data/experiencia/I1 = '3'"/>
+      <bind nodeset="/data/experiencia/I9_otro" type="string" relevant="(/data/experiencia/I1 = '3') and /data/experiencia/I9 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/modulos" relevant="/data/tramo != '' and (/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2')"/>
+      <bind nodeset="/data/modulos/D0" type="select1"/>
+      <bind nodeset="/data/modulos/D1" type="select1" relevant="/data/experiencia/I4 = '1'"/>
+      <bind nodeset="/data/modulos/D2" type="select1" relevant="/data/experiencia/I4 = '2'"/>
+      <bind nodeset="/data/modulos/D2_otro" type="string" relevant="(/data/experiencia/I4 = '2') and /data/modulos/D2 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/modulos/D3" type="select1" relevant="/data/experiencia/I4 = '3'"/>
+      <bind nodeset="/data/modulos/D3_otro" type="string" relevant="(/data/experiencia/I4 = '3') and /data/modulos/D3 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/modulos/D4" type="select1" relevant="/data/experiencia/I4 = '4'"/>
+      <bind nodeset="/data/modulos/D4_otro" type="string" relevant="(/data/experiencia/I4 = '4') and /data/modulos/D4 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/modulos/D5" type="select1" relevant="/data/experiencia/I4 = '5'"/>
+      <bind nodeset="/data/modulos/D6" type="select1" relevant="/data/experiencia/I4 = '6'"/>
+      <bind nodeset="/data/modulos/D6_otro" type="string" relevant="(/data/experiencia/I4 = '6') and /data/modulos/D6 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/modulos/D7" type="select1" relevant="/data/experiencia/I4 = '7'"/>
+      <bind nodeset="/data/modulos/D8" type="select1" relevant="/data/experiencia/I4 = '8'"/>
+      <bind nodeset="/data/modulos/D8_otro" type="string" relevant="(/data/experiencia/I4 = '8') and /data/modulos/D8 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/contenidos" relevant="/data/tramo != '' and (/data/experiencia/I1 = '1' or /data/experiencia/I1 = '2')"/>
+      <bind nodeset="/data/contenidos/recuerdo" type="string" readonly="true()"/>
+      <bind nodeset="/data/contenidos/C0" type="select1"/>
+      <bind nodeset="/data/contenidos/revisar_fecha" type="string" relevant="/data/experiencia/I1 = '2' and /data/contenidos/C0 = '1'" readonly="true()"/>
+      <bind nodeset="/data/contenidos/C1" type="select1" relevant="/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2'"/>
+      <bind nodeset="/data/contenidos/C2" type="string" relevant="(/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2') and /data/contenidos/C1 != '' and /data/contenidos/C1 != 'nr'" constraint="string-length(.) &lt;= 600" jr:constraintMsg="Use hasta 600 caracteres."/>
+      <bind nodeset="/data/contenidos/C3" type="select1" relevant="/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2'"/>
+      <bind nodeset="/data/contenidos/C4" type="select1" relevant="/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2'"/>
+      <bind nodeset="/data/contenidos/C4_otro" type="string" relevant="(/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2') and /data/contenidos/C4 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/contenidos/C5" type="select1" relevant="/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2'"/>
+      <bind nodeset="/data/contenidos/C5_otro" type="string" relevant="(/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2') and /data/contenidos/C5 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/contenidos/C6" type="select" relevant="/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2'" constraint="(count-selected(.) = 1 or not(selected(., 'nada') or selected(., 'ns') or selected(., 'nr'))) and count-selected(.) &lt;= 2" jr:constraintMsg="Elija hasta 2 opciones. Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/contenidos/C6_otro" type="string" relevant="(/data/contenidos/C0 = '1' or /data/contenidos/C0 = '2') and selected(/data/contenidos/C6, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/preferencias" relevant="/data/tramo != ''"/>
+      <bind nodeset="/data/preferencias/presentacion" type="string" readonly="true()"/>
+      <bind nodeset="/data/preferencias/N1" type="select" constraint="(count-selected(.) = 1 or not(selected(., 'ninguno') or selected(., 'ns') or selected(., 'nr'))) and count-selected(.) &lt;= 3" jr:constraintMsg="Elija hasta 3 opciones. Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/preferencias/N1_otro" type="string" relevant="selected(/data/preferencias/N1, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/preferencias/N2" type="select1" relevant="/data/preferencias/N1 != '' and not(selected(/data/preferencias/N1, 'ninguno') or selected(/data/preferencias/N1, 'ns') or selected(/data/preferencias/N1, 'nr'))" constraint="selected(/data/preferencias/N1, .) or . = 'sin_pref' or . = 'nr'" jr:constraintMsg="Seleccione uno de los temas indicados en N1."/>
+      <bind nodeset="/data/preferencias/N3" type="string" relevant="/data/preferencias/N1 != '' and not(selected(/data/preferencias/N1, 'ninguno') or selected(/data/preferencias/N1, 'ns') or selected(/data/preferencias/N1, 'nr')) and /data/preferencias/N2 != '' and /data/preferencias/N2 != 'sin_pref' and /data/preferencias/N2 != 'nr' and selected(/data/preferencias/N1, /data/preferencias/N2)" constraint="string-length(.) &lt;= 600" jr:constraintMsg="Use hasta 600 caracteres."/>
+      <bind nodeset="/data/preferencias/N4" type="select1"/>
+      <bind nodeset="/data/preferencias/N4_otro" type="string" relevant="/data/preferencias/N4 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/preferencias/N5" type="select1"/>
+      <bind nodeset="/data/preferencias/N5_otro" type="string" relevant="/data/preferencias/N5 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/preferencias/N6" type="select" constraint="(count-selected(.) = 1 or not(selected(., 'nada') or selected(., 'ns') or selected(., 'nr')))" jr:constraintMsg="Las respuestas de ausencia, desconocimiento o reserva se marcan solas."/>
+      <bind nodeset="/data/preferencias/N6_otro" type="string" relevant="selected(/data/preferencias/N6, 'otro')" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/preferencias/I10" type="string" constraint="string-length(.) &lt;= 600" jr:constraintMsg="Use hasta 600 caracteres."/>
+      <bind nodeset="/data/edad_a" relevant="/data/tramo = 'A'"/>
+      <bind nodeset="/data/edad_a/A1" type="select1"/>
+      <bind nodeset="/data/edad_a/A1_otro" type="string" relevant="/data/edad_a/A1 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_a/A2" type="select1"/>
+      <bind nodeset="/data/edad_a/A2_otro" type="string" relevant="/data/edad_a/A2 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_a/A3" type="select1"/>
+      <bind nodeset="/data/edad_a/A3_otro" type="string" relevant="/data/edad_a/A3 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_b" relevant="/data/tramo = 'B'"/>
+      <bind nodeset="/data/edad_b/B1" type="select1"/>
+      <bind nodeset="/data/edad_b/B1_otro" type="string" relevant="/data/edad_b/B1 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_b/B2" type="select1"/>
+      <bind nodeset="/data/edad_b/B2_otro" type="string" relevant="/data/edad_b/B2 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_b/B3" type="select1"/>
+      <bind nodeset="/data/edad_b/B3_otro" type="string" relevant="/data/edad_b/B3 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_c" relevant="/data/tramo = 'C'"/>
+      <bind nodeset="/data/edad_c/G1" type="select1"/>
+      <bind nodeset="/data/edad_c/G1_otro" type="string" relevant="/data/edad_c/G1 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_c/G2" type="select1"/>
+      <bind nodeset="/data/edad_c/G2_otro" type="string" relevant="/data/edad_c/G2 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/edad_c/G3" type="select1"/>
+      <bind nodeset="/data/edad_c/G3_otro" type="string" relevant="/data/edad_c/G3 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/cierre" type="string" relevant="/data/tramo != ''" readonly="true()"/>
+      <bind nodeset="/data/prueba" relevant="/data/tramo != '' and /data/operacion/canal != 'telefono'"/>
+      <bind nodeset="/data/prueba/permiso_e" type="select1" required="true()"/>
+      <bind nodeset="/data/prueba/ejercicio" relevant="/data/prueba/permiso_e = 'si'"/>
+      <bind nodeset="/data/prueba/ejercicio/apoyo_e" type="string"/>
+      <bind nodeset="/data/prueba/ejercicio/tarjeta_1" type="string" readonly="true()"/>
+      <bind nodeset="/data/prueba/ejercicio/E1" type="string" constraint="string-length(.) &lt;= 600" jr:constraintMsg="Use hasta 600 caracteres."/>
+      <bind nodeset="/data/prueba/ejercicio/tarjeta_2" type="string" readonly="true()"/>
+      <bind nodeset="/data/prueba/ejercicio/E2" type="select1"/>
+      <bind nodeset="/data/prueba/ejercicio/E3" type="select1"/>
+      <bind nodeset="/data/prueba/ejercicio/E4" type="string" relevant="/data/prueba/ejercicio/E3 != '' and /data/prueba/ejercicio/E3 != 'nr'" constraint="string-length(.) &lt;= 600" jr:constraintMsg="Use hasta 600 caracteres."/>
+      <bind nodeset="/data/prueba/ejercicio/E5" type="select1"/>
+      <bind nodeset="/data/prueba/ejercicio/E5_otro" type="string" relevant="/data/prueba/ejercicio/E5 = 'otro'" constraint="string-length(.) &lt;= 180" jr:constraintMsg="Use hasta 180 caracteres."/>
+      <bind nodeset="/data/prueba/ejercicio/puntaje_e1" type="select1" relevant="/data/prueba/ejercicio/E1 != ''"/>
+      <bind nodeset="/data/estado" type="string" calculate="if(/data/P0 != 'si', 'sin_permiso', if(/data/tramo = '', 'sin_clasificar', if((/data/preferencias/N1 != '' and /data/preferencias/N1 != 'ns' and /data/preferencias/N1 != 'nr') or (/data/preferencias/N4 != '' and /data/preferencias/N4 != 'ns' and /data/preferencias/N4 != 'nr'), 'revisar_cuota', 'incompleta')))" readonly="true()"/>
+      <bind nodeset="/data/cierre_equipo" type="string" relevant="/data/tramo != ''" readonly="true()"/>
+      <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
+      <bind nodeset="/data/meta/instanceName" type="string" readonly="true()" calculate="concat('InfanciaEc ', /data/operacion/folio, ' ', /data/tramo, ' ', /data/operacion/fase)"/>
+    </model>
+  </h:head>
+  <h:body>
+    <input ref="/data/previo">
+      <label>InfanciaEc. Instrucción para el equipo de campo
+
+Compruebe que nadie de este hogar haya participado. Si ya participó, salga sin guardar. Lea la hoja informativa autorizada por el proyecto. No solicite nombres, cédulas, contactos ni historias clínicas.</label>
+    </input>
+    <input ref="/data/introduccion">
+      <label>Queremos mejorar InfanciaEc para las familias. Nos interesa su opinión aunque nunca haya usado la aplicación. La encuesta toma unos 12 a 15 minutos. Participar es voluntario. Puede omitir preguntas o retirarse sin afectar sus servicios. Analizaremos las respuestas en conjunto. No necesitamos nombres, documentos, datos médicos ni su teléfono.</label>
+    </input>
+    <select1 ref="/data/P0">
+      <label>P0. ¿Acepta participar en esta encuesta?</label>
+      <item>
+        <label>Sí</label>
+        <value>si</value>
+      </item>
+      <item>
+        <label>No</label>
+        <value>no</value>
+      </item>
+    </select1>
+    <select1 ref="/data/P1">
+      <label>P1. ¿Tiene 18 años o más?</label>
+      <item>
+        <label>Sí</label>
+        <value>si</value>
+      </item>
+      <item>
+        <label>No</label>
+        <value>no</value>
+      </item>
+      <item>
+        <label>No se puede confirmar</label>
+        <value>ns</value>
+      </item>
+      <item>
+        <label>Prefiero no responder</label>
+        <value>nr</value>
+      </item>
+    </select1>
+    <select1 ref="/data/P2">
+      <label>P2. ¿Vive habitualmente en Ecuador?</label>
+      <item>
+        <label>Sí</label>
+        <value>si</value>
+      </item>
+      <item>
+        <label>No</label>
+        <value>no</value>
+      </item>
+      <item>
+        <label>No se puede confirmar</label>
+        <value>ns</value>
+      </item>
+      <item>
+        <label>Prefiero no responder</label>
+        <value>nr</value>
+      </item>
+    </select1>
+    <select1 ref="/data/P3">
+      <label>P3. ¿Cuida con regularidad a alguna niña o niño de 0 a 6 años?</label>
+      <item>
+        <label>Sí</label>
+        <value>si</value>
+      </item>
+      <item>
+        <label>No</label>
+        <value>no</value>
+      </item>
+      <item>
+        <label>No se puede confirmar</label>
+        <value>ns</value>
+      </item>
+      <item>
+        <label>Prefiero no responder</label>
+        <value>nr</value>
+      </item>
+    </select1>
+    <input ref="/data/sin_consentir">
+      <label>Gracias por su tiempo. La entrevista termina aquí. Salga sin guardar las respuestas.</label>
+    </input>
+    <input ref="/data/fuera_perfil">
+      <label>Gracias por su tiempo. No se harán más preguntas. Registre solo el conteo anónimo de no elegibles en el control diario.</label>
+    </input>
+    <group ref="/data/seleccion">
+      <label>Selección y edad</label>
+      <input ref="/data/seleccion/elegir">
+        <label>Una encuesta por hogar. Si hay varias personas adultas elegibles, seleccione a quien cumpla años primero. Aplique la misma regla para elegir un solo niño o niña. No registre la fecha de nacimiento.</label>
+      </input>
+      <select1 ref="/data/seleccion/unidad">
+        <label>F1. ¿Cómo se registrará la edad?</label>
+        <hint>Si solo se conoce el intervalo y no la edad, deje la clasificación pendiente.</hint>
+        <item>
+          <label>Meses cumplidos, de 0 a 35</label>
+          <value>meses</value>
+        </item>
+        <item>
+          <label>Años cumplidos, de 3 a 6</label>
+          <value>anios</value>
+        </item>
+        <item>
+          <label>No se puede confirmar</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/seleccion/F1">
+        <label>F1. ¿Qué edad tiene la niña o el niño que eligió para esta encuesta?</label>
+        <hint>Hasta los 2 años inclusive, anote de 0 a 35 meses cumplidos. A partir de los 3 años, anote de 3 a 6 años cumplidos.</hint>
+      </input>
+      <input ref="/data/seleccion/edad_pendiente">
+        <label>Sin una edad confirmada no se asigna un tramo. Agradezca la participación y registre el caso pendiente por separado.</label>
+      </input>
+    </group>
+    <group ref="/data/operacion">
+      <label>Datos de la entrevista</label>
+      <select1 ref="/data/operacion/fase">
+        <label>Fase de aplicación</label>
+        <item>
+          <label>Piloto</label>
+          <value>piloto</value>
+        </item>
+        <item>
+          <label>Levantamiento principal</label>
+          <value>campo</value>
+        </item>
+        <item>
+          <label>Refuerzo de usuarios</label>
+          <value>refuerzo</value>
+        </item>
+      </select1>
+      <input ref="/data/operacion/folio">
+        <label>Código único de entrevista</label>
+        <hint>Use el código asignado por coordinación, por ejemplo EC-04-001. Nunca emplee cédulas ni números de teléfono.</hint>
+      </input>
+      <input ref="/data/operacion/fecha">
+        <label>Fecha de la entrevista</label>
+      </input>
+      <input ref="/data/operacion/equipo">
+        <label>Código del equipo</label>
+        <hint>Use el código de planificación, sin nombres ni direcciones.</hint>
+      </input>
+      <input ref="/data/operacion/localidad">
+        <label>Código de localidad</label>
+        <hint>Use el código de planificación, sin nombres ni direcciones.</hint>
+      </input>
+      <input ref="/data/operacion/turno">
+        <label>Código de turno</label>
+        <hint>Use el código de planificación, sin nombres ni direcciones.</hint>
+      </input>
+      <select1 ref="/data/operacion/canal">
+        <label>Modalidad de aplicación</label>
+        <item>
+          <label>Presencial</label>
+          <value>presencial</value>
+        </item>
+        <item>
+          <label>Telefónica</label>
+          <value>telefono</value>
+        </item>
+        <item>
+          <label>Virtual asistida</label>
+          <value>virtual</value>
+        </item>
+        <item>
+          <label>Transcripción de formulario en papel</label>
+          <value>papel</value>
+        </item>
+      </select1>
+      <select1 ref="/data/operacion/idioma">
+        <label>Idioma de la entrevista</label>
+        <item>
+          <label>Español</label>
+          <value>es</value>
+        </item>
+        <item>
+          <label>Kichwa</label>
+          <value>ki</value>
+        </item>
+        <item>
+          <label>Shuar</label>
+          <value>sh</value>
+        </item>
+        <item>
+          <label>Otro idioma</label>
+          <value>otro</value>
+        </item>
+      </select1>
+      <input ref="/data/operacion/idioma_otro">
+        <label>idioma. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/perfil">
+      <label>Familia, territorio y acceso digital</label>
+      <select1 ref="/data/perfil/F2">
+        <label>F2. ¿Qué relación tiene con la niña o el niño?</label>
+        <item>
+          <label>Madre</label>
+          <value>madre</value>
+        </item>
+        <item>
+          <label>Padre</label>
+          <value>padre</value>
+        </item>
+        <item>
+          <label>Abuela o abuelo</label>
+          <value>abuelo</value>
+        </item>
+        <item>
+          <label>Otro familiar</label>
+          <value>familia</value>
+        </item>
+        <item>
+          <label>Otra persona cuidadora</label>
+          <value>cuidador</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/perfil/F3a">
+        <label>F3a. ¿En qué región del Ecuador vive habitualmente?</label>
+        <hint>Registre la residencia habitual, aunque la encuesta se realice en otro lugar.</hint>
+        <item>
+          <label>Costa</label>
+          <value>costa</value>
+        </item>
+        <item>
+          <label>Sierra</label>
+          <value>sierra</value>
+        </item>
+        <item>
+          <label>Amazonía</label>
+          <value>amazonia</value>
+        </item>
+        <item>
+          <label>Insular (Galápagos)</label>
+          <value>insular</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/perfil/F3b">
+        <label>F3b. ¿La zona donde vive es urbana o rural?</label>
+        <item>
+          <label>Urbana</label>
+          <value>urbana</value>
+        </item>
+        <item>
+          <label>Rural</label>
+          <value>rural</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select ref="/data/perfil/F4">
+        <label>F4. ¿En qué idioma preferiría recibir los consejos de InfanciaEc?</label>
+        <hint>Puede elegir varias opciones.</hint>
+        <item>
+          <label>Español</label>
+          <value>es</value>
+        </item>
+        <item>
+          <label>Kichwa</label>
+          <value>ki</value>
+        </item>
+        <item>
+          <label>Shuar</label>
+          <value>sh</value>
+        </item>
+        <item>
+          <label>Otro idioma</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/perfil/F4_otro">
+        <label>F4. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/perfil/F5">
+        <label>F5. Según su cultura y costumbres, ¿cómo se identifica?</label>
+        <hint>Voluntaria. Lea las opciones sin sugerir la respuesta.</hint>
+        <item>
+          <label>Indígena</label>
+          <value>indigena</value>
+        </item>
+        <item>
+          <label>Afroecuatoriana/o o afrodescendiente</label>
+          <value>afro</value>
+        </item>
+        <item>
+          <label>Negra/o</label>
+          <value>negra</value>
+        </item>
+        <item>
+          <label>Mulata/o</label>
+          <value>mulata</value>
+        </item>
+        <item>
+          <label>Montubia/o</label>
+          <value>montubia</value>
+        </item>
+        <item>
+          <label>Mestiza/o</label>
+          <value>mestiza</value>
+        </item>
+        <item>
+          <label>Blanca/o</label>
+          <value>blanca</value>
+        </item>
+        <item>
+          <label>Otra identidad</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/perfil/F6">
+        <label>F6. ¿Cuál es el nivel de estudios más alto que cursó?</label>
+        <hint>Voluntaria. No deduzca el nivel por la forma de hablar.</hint>
+        <item>
+          <label>Ninguno</label>
+          <value>ninguno</value>
+        </item>
+        <item>
+          <label>Primaria o educación básica</label>
+          <value>basica</value>
+        </item>
+        <item>
+          <label>Secundaria o bachillerato</label>
+          <value>bachillerato</value>
+        </item>
+        <item>
+          <label>Superior</label>
+          <value>superior</value>
+        </item>
+        <item>
+          <label>Otro nivel</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/perfil/F6_otro">
+        <label>F6. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/perfil/F7">
+        <label>F7. ¿Qué teléfono podría usar para consultar InfanciaEc?</label>
+        <item>
+          <label>Android</label>
+          <value>android</value>
+        </item>
+        <item>
+          <label>iPhone</label>
+          <value>ios</value>
+        </item>
+        <item>
+          <label>Otro teléfono con aplicaciones</label>
+          <value>otro_smart</value>
+        </item>
+        <item>
+          <label>Teléfono básico</label>
+          <value>basico</value>
+        </item>
+        <item>
+          <label>Ninguno</label>
+          <value>ninguno</value>
+        </item>
+        <item>
+          <label>No sé cuál es</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select ref="/data/perfil/F8">
+        <label>F8. ¿Qué podría dificultarle el uso de InfanciaEc?</label>
+        <hint>Puede elegir varias opciones.</hint>
+        <item>
+          <label>Compartir el teléfono</label>
+          <value>compartido</value>
+        </item>
+        <item>
+          <label>No tener equipo</label>
+          <value>equipo</value>
+        </item>
+        <item>
+          <label>Poco espacio</label>
+          <value>espacio</value>
+        </item>
+        <item>
+          <label>Falta de datos o saldo</label>
+          <value>datos</value>
+        </item>
+        <item>
+          <label>Mala señal</label>
+          <value>senal</value>
+        </item>
+        <item>
+          <label>Falta de energía para cargarlo</label>
+          <value>energia</value>
+        </item>
+        <item>
+          <label>Otra razón</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna dificultad</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/perfil/F8_otro">
+        <label>F8. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select ref="/data/perfil/F9">
+        <label>F9. ¿Qué apoyo necesitaría para consultar por su cuenta un consejo en InfanciaEc?</label>
+        <hint>Puede elegir varias opciones.</hint>
+        <item>
+          <label>Letra más grande</label>
+          <value>letra</value>
+        </item>
+        <item>
+          <label>Lectura en voz alta</label>
+          <value>voz</value>
+        </item>
+        <item>
+          <label>Más contraste</label>
+          <value>contraste</value>
+        </item>
+        <item>
+          <label>Botones más grandes</label>
+          <value>boton</value>
+        </item>
+        <item>
+          <label>Otro idioma</label>
+          <value>lengua</value>
+        </item>
+        <item>
+          <label>Ayuda de una persona</label>
+          <value>ayuda</value>
+        </item>
+        <item>
+          <label>Otro apoyo</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguno</label>
+          <value>ninguno</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/perfil/F9_otro">
+        <label>F9. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/experiencia">
+      <label>Experiencia previa con InfanciaEc</label>
+      <select1 ref="/data/experiencia/I1">
+        <label>I1. Antes de esta invitación, ¿qué experiencia tenía con InfanciaEc?</label>
+        <hint>Usarla como invitado, sin crear una cuenta, también cuenta.</hint>
+        <item>
+          <label>La usé en los últimos 30 días</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>La usé antes, hace más de 30 días</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>La conocía, pero nunca la usé</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>No la conocía</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/experiencia/I2">
+        <label>I2. ¿Dónde escuchó hablar de InfanciaEc por primera vez?</label>
+        <item>
+          <label>Centro de salud</label>
+          <value>centro</value>
+        </item>
+        <item>
+          <label>Educadora o promotor</label>
+          <value>promotor</value>
+        </item>
+        <item>
+          <label>Familiares o amistades</label>
+          <value>familia</value>
+        </item>
+        <item>
+          <label>Redes sociales</label>
+          <value>redes</value>
+        </item>
+        <item>
+          <label>Tienda de aplicaciones</label>
+          <value>tienda</value>
+        </item>
+        <item>
+          <label>Otro medio</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/experiencia/I2_otro">
+        <label>I2. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/experiencia/I3">
+        <label>I3. En los últimos 30 días, ¿cuántos días usó InfanciaEc?</label>
+        <item>
+          <label>Un día</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>De 2 a 3 días</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>De 4 a 7 días</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>De 8 a 15 días</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>De 16 a 30 días</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/experiencia/I4">
+        <label>I4. La última vez que abrió InfanciaEc, ¿qué quería hacer principalmente?</label>
+        <hint>Elija la principal, aunque no haya podido completarla.</hint>
+        <item>
+          <label>Entrar o recuperar el acceso</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Consultar Biblioteca</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Buscar recetas</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Ver Lactancia</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Ver o registrar un control</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Buscar un centro de salud</label>
+          <value>6</value>
+        </item>
+        <item>
+          <label>Revisar avisos</label>
+          <value>7</value>
+        </item>
+        <item>
+          <label>Usar Perfil o buscar ayuda</label>
+          <value>8</value>
+        </item>
+        <item>
+          <label>Otra tarea</label>
+          <value>9</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>10</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/experiencia/I4_otro">
+        <label>I4. ¿Qué otra tarea intentó hacer?</label>
+        <hint>Omita cualquier dato personal.</hint>
+      </input>
+      <select1 ref="/data/experiencia/I5">
+        <label>I5. ¿Pudo completar lo que quería hacer?</label>
+        <item>
+          <label>Sí, sin ayuda</label>
+          <value>sin_ayuda</value>
+        </item>
+        <item>
+          <label>Sí, con ayuda de otra persona</label>
+          <value>con_ayuda</value>
+        </item>
+        <item>
+          <label>Lo intenté y no pude</label>
+          <value>fallo</value>
+        </item>
+        <item>
+          <label>Decidí parar</label>
+          <value>abandono</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/experiencia/I6">
+        <label>I6. ¿Qué tan fácil o difícil le resultó hacer esa tarea?</label>
+        <item>
+          <label>1. Muy difícil</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>2. Difícil</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>3. Ni fácil ni difícil</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>4. Fácil</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>5. Muy fácil</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select ref="/data/experiencia/I7">
+        <label>I7. ¿Qué le dificultó completar esa tarea?</label>
+        <hint>Puede elegir varias opciones.</hint>
+        <item>
+          <label>No encontraba la opción</label>
+          <value>opcion</value>
+        </item>
+        <item>
+          <label>Texto confuso</label>
+          <value>texto</value>
+        </item>
+        <item>
+          <label>Letra pequeña</label>
+          <value>letra</value>
+        </item>
+        <item>
+          <label>Botón difícil de tocar</label>
+          <value>boton</value>
+        </item>
+        <item>
+          <label>Carga lenta</label>
+          <value>lentitud</value>
+        </item>
+        <item>
+          <label>Cierre inesperado</label>
+          <value>cierre</value>
+        </item>
+        <item>
+          <label>Falta de conexión</label>
+          <value>red</value>
+        </item>
+        <item>
+          <label>Otro problema</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ningún problema</label>
+          <value>ninguno</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/experiencia/I7_otro">
+        <label>I7. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/experiencia/I8">
+        <label>I8. ¿Por qué no ha usado InfanciaEc en estos 30 días?</label>
+        <hint>Elija la razón principal.</hint>
+        <item>
+          <label>No la necesité</label>
+          <value>necesidad</value>
+        </item>
+        <item>
+          <label>El niño creció</label>
+          <value>edad</value>
+        </item>
+        <item>
+          <label>Contenido poco útil</label>
+          <value>utilidad</value>
+        </item>
+        <item>
+          <label>Acceso difícil</label>
+          <value>acceso</value>
+        </item>
+        <item>
+          <label>Falla técnica</label>
+          <value>falla</value>
+        </item>
+        <item>
+          <label>Cambié de equipo</label>
+          <value>equipo</value>
+        </item>
+        <item>
+          <label>Falta de conexión</label>
+          <value>red</value>
+        </item>
+        <item>
+          <label>Privacidad</label>
+          <value>privacidad</value>
+        </item>
+        <item>
+          <label>Otra razón</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/experiencia/I8_otro">
+        <label>I8. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/experiencia/I9">
+        <label>I9. ¿Por qué no ha probado InfanciaEc?</label>
+        <hint>Elija la razón principal.</hint>
+        <item>
+          <label>Desconozco su utilidad</label>
+          <value>utilidad</value>
+        </item>
+        <item>
+          <label>Instalación difícil</label>
+          <value>instalar</value>
+        </item>
+        <item>
+          <label>Falta de equipo</label>
+          <value>equipo</value>
+        </item>
+        <item>
+          <label>Falta de datos</label>
+          <value>datos</value>
+        </item>
+        <item>
+          <label>Falta de espacio</label>
+          <value>espacio</value>
+        </item>
+        <item>
+          <label>Privacidad</label>
+          <value>privacidad</value>
+        </item>
+        <item>
+          <label>No la necesito</label>
+          <value>necesidad</value>
+        </item>
+        <item>
+          <label>Otra razón</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/experiencia/I9_otro">
+        <label>I9. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/modulos">
+      <label>Última tarea en InfanciaEc</label>
+      <select1 ref="/data/modulos/D0">
+        <label>D0. La última vez, ¿cómo entró en InfanciaEc?</label>
+        <item>
+          <label>Con cuenta</label>
+          <value>cuenta</value>
+        </item>
+        <item>
+          <label>Como invitado</label>
+          <value>invitado</value>
+        </item>
+        <item>
+          <label>No logré entrar</label>
+          <value>fallo</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/modulos/D1">
+        <label>D1. Al entrar, ¿qué podía hacer sin crear una cuenta según lo que vio?</label>
+        <item>
+          <label>Consultar información</label>
+          <value>info</value>
+        </item>
+        <item>
+          <label>Guardar controles</label>
+          <value>guardar</value>
+        </item>
+        <item>
+          <label>Hacer ambas cosas</label>
+          <value>ambas</value>
+        </item>
+        <item>
+          <label>No vi esa posibilidad</label>
+          <value>no_vi</value>
+        </item>
+        <item>
+          <label>No supe qué permitía</label>
+          <value>duda</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/modulos/D2">
+        <label>D2. En Biblioteca, ¿cómo supo para qué edad era el consejo que abrió?</label>
+        <item>
+          <label>Por el título</label>
+          <value>titulo</value>
+        </item>
+        <item>
+          <label>Por la categoría</label>
+          <value>categoria</value>
+        </item>
+        <item>
+          <label>Por el texto del consejo</label>
+          <value>texto</value>
+        </item>
+        <item>
+          <label>Por otra señal</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No pude saberlo</label>
+          <value>duda</value>
+        </item>
+        <item>
+          <label>No abrí un consejo</label>
+          <value>sin_abrir</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/modulos/D2_otro">
+        <label>D2. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/modulos/D3">
+        <label>D3. Al buscar una receta, ¿qué filtro pudo utilizar?</label>
+        <item>
+          <label>Solo región</label>
+          <value>region</value>
+        </item>
+        <item>
+          <label>Solo etapa o edad</label>
+          <value>edad</value>
+        </item>
+        <item>
+          <label>Ambos</label>
+          <value>ambos</value>
+        </item>
+        <item>
+          <label>Ninguno, no los encontré</label>
+          <value>no_vi</value>
+        </item>
+        <item>
+          <label>Ninguno, no los necesité</label>
+          <value>sin_uso</value>
+        </item>
+        <item>
+          <label>Otro filtro</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/modulos/D3_otro">
+        <label>D3. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/modulos/D4">
+        <label>D4. En Lactancia, ¿pudo identificar qué guía respondía a su duda?</label>
+        <item>
+          <label>Sí, por el título</label>
+          <value>titulo</value>
+        </item>
+        <item>
+          <label>Sí, tras abrir varias guías</label>
+          <value>varias</value>
+        </item>
+        <item>
+          <label>No entendí los títulos</label>
+          <value>confuso</value>
+        </item>
+        <item>
+          <label>No estaba el tema</label>
+          <value>ausente</value>
+        </item>
+        <item>
+          <label>Otra situación</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/modulos/D4_otro">
+        <label>D4. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/modulos/D5">
+        <label>D5. Al registrar un control, ¿qué señal le indicó el resultado?</label>
+        <item>
+          <label>Vi la confirmación</label>
+          <value>confirmacion</value>
+        </item>
+        <item>
+          <label>Revisé el gráfico</label>
+          <value>grafico</value>
+        </item>
+        <item>
+          <label>Volví a la ficha</label>
+          <value>ficha</value>
+        </item>
+        <item>
+          <label>Vi un error</label>
+          <value>error</value>
+        </item>
+        <item>
+          <label>No supe si se guardó</label>
+          <value>duda</value>
+        </item>
+        <item>
+          <label>No intenté guardar</label>
+          <value>consulta</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/modulos/D6">
+        <label>D6. ¿Cómo encontró el centro de salud en InfanciaEc?</label>
+        <item>
+          <label>Por el mapa</label>
+          <value>mapa</value>
+        </item>
+        <item>
+          <label>Por la lista</label>
+          <value>lista</value>
+        </item>
+        <item>
+          <label>Buscando el nombre o el lugar</label>
+          <value>buscar</value>
+        </item>
+        <item>
+          <label>De otra manera</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No lo encontré</label>
+          <value>fallo</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/modulos/D6_otro">
+        <label>D6. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/modulos/D7">
+        <label>D7. Al tocar el aviso de InfanciaEc, ¿qué se abrió?</label>
+        <item>
+          <label>El detalle esperado</label>
+          <value>detalle</value>
+        </item>
+        <item>
+          <label>La pantalla de inicio</label>
+          <value>inicio</value>
+        </item>
+        <item>
+          <label>Otra pantalla</label>
+          <value>otra_pantalla</value>
+        </item>
+        <item>
+          <label>No se abrió nada</label>
+          <value>nada</value>
+        </item>
+        <item>
+          <label>Solo revisé el historial de Mensajes</label>
+          <value>historial</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/modulos/D8">
+        <label>D8. En Perfil, ¿logró encontrar la opción que necesitaba?</label>
+        <item>
+          <label>Sí, directamente</label>
+          <value>directo</value>
+        </item>
+        <item>
+          <label>Sí, tras varios intentos</label>
+          <value>intentos</value>
+        </item>
+        <item>
+          <label>No supe dónde buscar</label>
+          <value>duda</value>
+        </item>
+        <item>
+          <label>No estaba disponible</label>
+          <value>no_disponible</value>
+        </item>
+        <item>
+          <label>Otra situación</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No llegué a esa pantalla</label>
+          <value>sin_pantalla</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/modulos/D8_otro">
+        <label>D8. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/contenidos">
+      <label>Confianza y comprensión</label>
+      <input ref="/data/contenidos/recuerdo">
+        <label>Piense en el último consejo, guía o receta que consultó en InfanciaEc. No hace falta que nos cuente datos de salud de su familia.</label>
+      </input>
+      <select1 ref="/data/contenidos/C0">
+        <label>C0. ¿Recuerda haber consultado un consejo, una guía o una receta en InfanciaEc?</label>
+        <item>
+          <label>Sí, en los últimos 30 días</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Sí, hace más de 30 días</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>No he consultado ninguno</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/contenidos/revisar_fecha">
+        <label>I1 y C0 indican fechas diferentes. Aclare la fecha una sola vez y corrija la respuesta que la persona indique. Si persiste la diferencia, consérvela para revisión.</label>
+      </input>
+      <select1 ref="/data/contenidos/C1">
+        <label>C1. ¿Qué tan confiable le pareció la información de ese contenido?</label>
+        <item>
+          <label>1. Nada confiable</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>2. Poco confiable</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>3. Medianamente confiable</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>4. Bastante confiable</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>5. Muy confiable</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>No tengo elementos para juzgar</label>
+          <value>duda</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/contenidos/C2" appearance="multiline">
+        <label>C2. ¿Qué fue lo que más influyó en su respuesta?</label>
+        <hint>Si lo necesita, pregunte qué vio o qué le faltó ver. No sugiera ejemplos ni anote datos personales.</hint>
+      </input>
+      <select1 ref="/data/contenidos/C3">
+        <label>C3. ¿Cuánto entendió de lo que explicaba ese contenido?</label>
+        <item>
+          <label>Todo</label>
+          <value>todo</value>
+        </item>
+        <item>
+          <label>Casi todo</label>
+          <value>casi</value>
+        </item>
+        <item>
+          <label>Una parte</label>
+          <value>parte</value>
+        </item>
+        <item>
+          <label>Nada</label>
+          <value>nada</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <select1 ref="/data/contenidos/C4">
+        <label>C4. Después de consultarlo, ¿qué hizo con esa información?</label>
+        <hint>Si hizo varias cosas, seleccione la principal.</hint>
+        <item>
+          <label>La puse en práctica</label>
+          <value>aplique</value>
+        </item>
+        <item>
+          <label>Pedí orientación antes de decidir</label>
+          <value>consulta</value>
+        </item>
+        <item>
+          <label>La compartí sin aplicarla</label>
+          <value>comparti</value>
+        </item>
+        <item>
+          <label>No la usé</label>
+          <value>sin_uso</value>
+        </item>
+        <item>
+          <label>Aún no tuve ocasión</label>
+          <value>sin_ocasion</value>
+        </item>
+        <item>
+          <label>Otra acción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No recuerdo</label>
+          <value>nr_mem</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/contenidos/C4_otro">
+        <label>C4. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/contenidos/C5">
+        <label>C5. ¿Qué otra forma de explicar ese mismo consejo le habría ayudado más?</label>
+        <item>
+          <label>Texto más corto</label>
+          <value>texto</value>
+        </item>
+        <item>
+          <label>Audio</label>
+          <value>audio</value>
+        </item>
+        <item>
+          <label>Pasos con dibujos</label>
+          <value>pasos</value>
+        </item>
+        <item>
+          <label>Video con subtítulos</label>
+          <value>video</value>
+        </item>
+        <item>
+          <label>Ejemplo de una familia</label>
+          <value>ejemplo</value>
+        </item>
+        <item>
+          <label>Explicación de una persona</label>
+          <value>persona</value>
+        </item>
+        <item>
+          <label>Otra forma</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/contenidos/C5_otro">
+        <label>C5. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select ref="/data/contenidos/C6">
+        <label>C6. ¿Qué le gustaría poder comprobar antes de usar ese consejo?</label>
+        <hint>Elija hasta 2 opciones.</hint>
+        <item>
+          <label>Quién lo preparó</label>
+          <value>autor</value>
+        </item>
+        <item>
+          <label>Quién lo revisó</label>
+          <value>revisor</value>
+        </item>
+        <item>
+          <label>Cuándo se revisó</label>
+          <value>fecha</value>
+        </item>
+        <item>
+          <label>A qué edad corresponde</label>
+          <value>edad</value>
+        </item>
+        <item>
+          <label>Dónde confirmar una duda</label>
+          <value>consulta</value>
+        </item>
+        <item>
+          <label>Otra cosa</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Nada más</label>
+          <value>nada</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/contenidos/C6_otro">
+        <label>C6. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/preferencias">
+      <label>Necesidades de todas las familias</label>
+      <input ref="/data/preferencias/presentacion">
+        <label>InfanciaEc ofrece información para el cuidado de niñas y niños. Ahora imagine qué le gustaría encontrar al abrirla para la edad que nos indicó. Puede proponer algo que todavía no exista.</label>
+      </input>
+      <select ref="/data/preferencias/N1">
+        <label>N1. ¿Sobre qué temas le gustaría encontrar orientación en InfanciaEc?</label>
+        <hint>Elija hasta tres temas. Alterne el orden de lectura por turno y mantenga las opciones de cierre al final.</hint>
+        <item>
+          <label>Alimentación familiar</label>
+          <value>alimentacion</value>
+        </item>
+        <item>
+          <label>Lactancia materna</label>
+          <value>lactancia</value>
+        </item>
+        <item>
+          <label>Alimentación complementaria</label>
+          <value>complementaria</value>
+        </item>
+        <item>
+          <label>Higiene</label>
+          <value>higiene</value>
+        </item>
+        <item>
+          <label>Agua segura</label>
+          <value>agua</value>
+        </item>
+        <item>
+          <label>Controles de salud</label>
+          <value>controles</value>
+        </item>
+        <item>
+          <label>Vacunación</label>
+          <value>vacunas</value>
+        </item>
+        <item>
+          <label>Estimulación y juego</label>
+          <value>juego</value>
+        </item>
+        <item>
+          <label>Desarrollo infantil y lenguaje</label>
+          <value>desarrollo</value>
+        </item>
+        <item>
+          <label>Crianza y convivencia</label>
+          <value>crianza</value>
+        </item>
+        <item>
+          <label>Otro tema</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguno por ahora</label>
+          <value>ninguno</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/preferencias/N1_otro">
+        <label>N1. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/preferencias/N2">
+        <label>N2. De los temas que eligió, ¿cuál necesita consultar primero?</label>
+        <hint>Si eligió un solo tema, confirme la prioridad.</hint>
+        <itemset nodeset="instance('temasprioritarios')/root/item[selected(/data/preferencias/N1, name) or name = 'sin_pref' or name = 'nr']">
+          <label ref="label"/>
+          <value ref="name"/>
+        </itemset>
+      </select1>
+      <input ref="/data/preferencias/N3" appearance="multiline">
+        <label>N3. ¿Qué pregunta concreta quisiera que InfanciaEc le responda sobre ese tema?</label>
+        <hint>Transcriba la respuesta sin nombres ni información clínica. Puede dejarse en blanco.</hint>
+      </input>
+      <select1 ref="/data/preferencias/N4">
+        <label>N4. ¿Cómo preferiría que InfanciaEc le explique una práctica de cuidado?</label>
+        <item>
+          <label>Texto breve</label>
+          <value>texto</value>
+        </item>
+        <item>
+          <label>Audio</label>
+          <value>audio</value>
+        </item>
+        <item>
+          <label>Ilustración</label>
+          <value>imagen</value>
+        </item>
+        <item>
+          <label>Pasos con imágenes</label>
+          <value>pasos</value>
+        </item>
+        <item>
+          <label>Video corto con subtítulos</label>
+          <value>video</value>
+        </item>
+        <item>
+          <label>Explicación de una persona</label>
+          <value>persona</value>
+        </item>
+        <item>
+          <label>Otra forma</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Sin preferencia</label>
+          <value>sin_pref</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/preferencias/N4_otro">
+        <label>N4. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/preferencias/N5">
+        <label>N5. Si se queda sin internet, ¿qué le interesaría poder consultar en InfanciaEc?</label>
+        <item>
+          <label>Consejos</label>
+          <value>consejos</value>
+        </item>
+        <item>
+          <label>Recetas</label>
+          <value>recetas</value>
+        </item>
+        <item>
+          <label>Lista de centros</label>
+          <value>centros</value>
+        </item>
+        <item>
+          <label>Recordatorios</label>
+          <value>avisos</value>
+        </item>
+        <item>
+          <label>Controles guardados</label>
+          <value>controles</value>
+        </item>
+        <item>
+          <label>Otra información</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Nada</label>
+          <value>nada</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/preferencias/N5_otro">
+        <label>N5. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select ref="/data/preferencias/N6">
+        <label>N6. Antes de guardar una ficha en InfanciaEc, ¿qué necesitaría saber?</label>
+        <hint>Puede elegir varias opciones.</hint>
+        <item>
+          <label>Qué datos se solicitan</label>
+          <value>datos</value>
+        </item>
+        <item>
+          <label>Quién los verá</label>
+          <value>acceso</value>
+        </item>
+        <item>
+          <label>Cómo corregirlos</label>
+          <value>editar</value>
+        </item>
+        <item>
+          <label>Cómo borrarlos</label>
+          <value>borrar</value>
+        </item>
+        <item>
+          <label>Cómo protegerlos en un equipo compartido</label>
+          <value>compartido</value>
+        </item>
+        <item>
+          <label>Otra duda</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Nada</label>
+          <value>nada</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select>
+      <input ref="/data/preferencias/N6_otro">
+        <label>N6. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <input ref="/data/preferencias/I10" appearance="multiline">
+        <label>I10. Si pudiera elegir una sola mejora para InfanciaEc, ¿cuál sería?</label>
+        <hint>Registre una sola propuesta o «Ninguna». No sugiera funciones. Omita nombres y datos personales.</hint>
+      </input>
+    </group>
+    <group ref="/data/edad_a">
+      <label>Grupo A. Desde el nacimiento hasta los 23 meses</label>
+      <select1 ref="/data/edad_a/A1">
+        <label>A1. ¿Qué orientación quisiera ver primero en InfanciaEc para esta etapa?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Lactancia</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Alimentación complementaria</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Higiene</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Control de crecimiento</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Estimulación y juego</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_a/A1_otro">
+        <label>A1. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/edad_a/A2">
+        <label>A2. ¿Qué le ayudaría a leer el gráfico de crecimiento de InfanciaEc?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Explicación breve</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Ejemplo</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Leyenda con símbolos y palabras</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Audio</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Guía paso a paso</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_a/A2_otro">
+        <label>A2. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/edad_a/A3">
+        <label>A3. ¿Cómo preferiría ver la edad a la que se dirige un consejo de InfanciaEc?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Edad en meses</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Título por etapa</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Ilustración</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Ficha seleccionada</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Explicación dentro del consejo</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_a/A3_otro">
+        <label>A3. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/edad_b">
+      <label>Grupo B. De 24 a 35 meses</label>
+      <select1 ref="/data/edad_b/B1">
+        <label>B1. Al cumplir dos años, ¿qué esperaría seguir consultando en InfanciaEc?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Historial de controles</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Recetas</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Próximos controles</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Juegos</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Desarrollo del lenguaje</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Consejos de crianza</label>
+          <value>6</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_b/B1_otro">
+        <label>B1. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/edad_b/B2">
+        <label>B2. ¿Dónde buscaría en InfanciaEc juegos para estimular el lenguaje?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Inicio</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Biblioteca</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Ficha infantil</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Sección de juegos</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Buscador</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_b/B2_otro">
+        <label>B2. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/edad_b/B3">
+        <label>B3. ¿Qué dato destacaría en un aviso de control de InfanciaEc?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Fecha</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Lugar</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Motivo</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Cómo confirmar la cita</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Dónde consultar dudas</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_b/B3_otro">
+        <label>B3. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <group ref="/data/edad_c">
+      <label>Grupo C. De 3 a 6 años inclusive</label>
+      <select1 ref="/data/edad_c/G1">
+        <label>G1. ¿Qué guía por edad le sería más útil en InfanciaEc?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Alimentación</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Higiene</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Lenguaje</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Convivencia</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Escuela</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Controles</label>
+          <value>6</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_c/G1_otro">
+        <label>G1. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/edad_c/G2">
+        <label>G2. ¿Qué dato le ayudaría a elegir una actividad en InfanciaEc?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Edad</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Duración</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Materiales</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Objetivo</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>Pasos ilustrados</label>
+          <value>5</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>Ninguna</label>
+          <value>ninguna</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_c/G2_otro">
+        <label>G2. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+      <select1 ref="/data/edad_c/G3">
+        <label>G3. ¿Cómo compartiría un consejo de InfanciaEc con otro cuidador?</label>
+        <hint>Estas opciones son propuestas de diseño. Elija una.</hint>
+        <item>
+          <label>Enlace</label>
+          <value>1</value>
+        </item>
+        <item>
+          <label>Imagen sin datos</label>
+          <value>2</value>
+        </item>
+        <item>
+          <label>Audio</label>
+          <value>3</value>
+        </item>
+        <item>
+          <label>Resumen impreso</label>
+          <value>4</value>
+        </item>
+        <item>
+          <label>No lo compartiría</label>
+          <value>no_compartir</value>
+        </item>
+        <item>
+          <label>No aplica</label>
+          <value>na</value>
+        </item>
+        <item>
+          <label>Otra opción</label>
+          <value>otro</value>
+        </item>
+        <item>
+          <label>No sé</label>
+          <value>ns</value>
+        </item>
+        <item>
+          <label>Prefiero no responder</label>
+          <value>nr</value>
+        </item>
+      </select1>
+      <input ref="/data/edad_c/G3_otro">
+        <label>G3. ¿Cuál?</label>
+        <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+      </input>
+    </group>
+    <input ref="/data/cierre">
+      <label>Gracias por ayudarnos a mejorar InfanciaEc. Aquí termina la encuesta.</label>
+    </input>
+    <group ref="/data/prueba">
+      <label>Ejercicio opcional de comprensión</label>
+      <select1 ref="/data/prueba/permiso_e">
+        <label>¿Le gustaría probar un ejemplo de InfanciaEc?</label>
+        <hint>Ejercicio opcional de 3 a 5 minutos. Presente la tarjeta solo si el contenido cuenta con autorización. El rechazo no afecta la encuesta.</hint>
+        <item>
+          <label>Sí, acepta y se puede mostrar la tarjeta</label>
+          <value>si</value>
+        </item>
+        <item>
+          <label>No desea participar</label>
+          <value>no</value>
+        </item>
+        <item>
+          <label>No se puede presentar o no se autorizó la pieza</label>
+          <value>na</value>
+        </item>
+      </select1>
+      <group ref="/data/prueba/ejercicio">
+        <label>Prueba con un mensaje de ejemplo</label>
+        <input ref="/data/prueba/ejercicio/apoyo_e">
+          <label>Idioma, formato y apoyos utilizados</label>
+          <hint>Por ejemplo, español, texto ampliado, lectura autónoma. Sin nombres.</hint>
+        </input>
+        <input ref="/data/prueba/ejercicio/tarjeta_1">
+          <label>InfanciaEc. Biblioteca de cuidados familiares
+
+Antes de comer
+
+Antes de comer, lávese las manos con agua y jabón.
+
+Mensaje adaptado de UNICEF Ecuador.
+Abrir fuente
+
+Volver a los consejos de higiene</label>
+        </input>
+        <input ref="/data/prueba/ejercicio/E1" appearance="multiline">
+          <label>E1. ¿Cómo le contaría a otra persona lo que acaba de leer?</label>
+          <hint>Retire la tarjeta antes de preguntar. Registre la respuesta literal sin dar pistas. No anote datos personales.</hint>
+        </input>
+        <input ref="/data/prueba/ejercicio/tarjeta_2">
+          <label>InfanciaEc. Biblioteca de cuidados familiares
+
+Antes de comer
+
+Antes de comer, lávese las manos con agua y jabón.
+
+Mensaje adaptado de UNICEF Ecuador.
+Abrir fuente
+
+Volver a los consejos de higiene</label>
+        </input>
+        <select1 ref="/data/prueba/ejercicio/E2">
+          <label>E2. ¿Quién aparece como fuente de este mensaje?</label>
+          <hint>Vuelva a mostrar la tarjeta de ejemplo. No lea las opciones ni muestre esta pantalla a la persona.</hint>
+          <item>
+            <label>Identifica a UNICEF Ecuador</label>
+            <value>unicef</value>
+          </item>
+          <item>
+            <label>Menciona otra entidad</label>
+            <value>otra</value>
+          </item>
+          <item>
+            <label>No encuentra la fuente</label>
+            <value>sin_fuente</value>
+          </item>
+          <item>
+            <label>No sabe</label>
+            <value>ns</value>
+          </item>
+          <item>
+            <label>Prefiero no responder</label>
+            <value>nr</value>
+          </item>
+        </select1>
+        <select1 ref="/data/prueba/ejercicio/E3">
+          <label>E3. ¿Qué tan confiable le parece este mensaje?</label>
+          <hint>Mantenga visible la tarjeta impresa o muéstrela de nuevo.</hint>
+          <item>
+            <label>1. Nada confiable</label>
+            <value>1</value>
+          </item>
+          <item>
+            <label>2. Poco confiable</label>
+            <value>2</value>
+          </item>
+          <item>
+            <label>3. Medianamente confiable</label>
+            <value>3</value>
+          </item>
+          <item>
+            <label>4. Bastante confiable</label>
+            <value>4</value>
+          </item>
+          <item>
+            <label>5. Muy confiable</label>
+            <value>5</value>
+          </item>
+          <item>
+            <label>No tengo elementos para juzgar</label>
+            <value>duda</value>
+          </item>
+          <item>
+            <label>Prefiero no responder</label>
+            <value>nr</value>
+          </item>
+        </select1>
+        <input ref="/data/prueba/ejercicio/E4" appearance="multiline">
+          <label>E4. ¿Qué le hace pensar eso?</label>
+          <hint>Registre el motivo espontáneo, sin sugerir respuestas.</hint>
+        </input>
+        <select1 ref="/data/prueba/ejercicio/E5">
+          <label>E5. ¿Qué otra forma de explicarlo le ayudaría a entenderlo mejor?</label>
+          <item>
+            <label>Audio</label>
+            <value>audio</value>
+          </item>
+          <item>
+            <label>Secuencia de dibujos</label>
+            <value>dibujos</value>
+          </item>
+          <item>
+            <label>Video</label>
+            <value>video</value>
+          </item>
+          <item>
+            <label>Ejemplo</label>
+            <value>ejemplo</value>
+          </item>
+          <item>
+            <label>Explicación de una persona</label>
+            <value>persona</value>
+          </item>
+          <item>
+            <label>Otra forma</label>
+            <value>otro</value>
+          </item>
+          <item>
+            <label>Ninguna</label>
+            <value>ninguna</value>
+          </item>
+          <item>
+            <label>No sé</label>
+            <value>ns</value>
+          </item>
+          <item>
+            <label>Prefiero no responder</label>
+            <value>nr</value>
+          </item>
+        </select1>
+        <input ref="/data/prueba/ejercicio/E5_otro">
+          <label>E5. ¿Cuál?</label>
+          <hint>Anote una respuesta breve. Omita nombres y datos de salud.</hint>
+        </input>
+        <select1 ref="/data/prueba/ejercicio/puntaje_e1">
+          <label>Registro del evaluador. Comprensión en E1</label>
+          <hint>Acción completa, lavarse las manos con agua y jabón. Momento, antes de comer. Una omisión queda sin puntaje.</hint>
+          <item>
+            <label>2. Acción completa y momento correctos</label>
+            <value>2</value>
+          </item>
+          <item>
+            <label>1. Solo una parte correcta, sin contradicción</label>
+            <value>1</value>
+          </item>
+          <item>
+            <label>0. No identifica la acción o la contradice</label>
+            <value>0</value>
+          </item>
+          <item>
+            <label>Respuesta no evaluable</label>
+            <value>sin_dato</value>
+          </item>
+        </select1>
+      </group>
+    </group>
+    <input ref="/data/cierre_equipo">
+      <label>Fin del registro. Revise el código y la edad. Si todo está correcto, finalice el formulario. Conserve una copia segura antes de retirar datos del dispositivo.</label>
+    </input>
+  </h:body>
+</h:html>
