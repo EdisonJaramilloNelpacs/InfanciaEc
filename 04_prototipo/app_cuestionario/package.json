@@ -3,21 +3,23 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "dev:red": "vite --host",
     "build": "tsc --noEmit && vite build",
-    "build:vercel": "tsc --noEmit && vitest run && node scripts/build-vercel.ts",
+    "start": "node server/start.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",
+    "@fastify/static": "^11.0.0",
     "@fontsource/baloo-2": "^6.0.1",
     "@fontsource/nunito-sans": "^6.0.1",
-    "@vercel/functions": "^4.0.8",
     "fastify": "^5.12.10",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",

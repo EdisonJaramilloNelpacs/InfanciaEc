@@ -1,7 +1,7 @@
 import type { Answers, ResultsSummary, Survey, SurveySummary } from '../shared/types.ts'
 import { groupOf } from '../shared/questionnaire.ts'
 
-/** The part that pg (Neon) and PGlite (local) have in common. */
+/** The part that pg (published) and PGlite (local) have in common. */
 export interface Database {
   query(sql: string, params?: unknown[]): Promise<{ rows: any[] }>
 }

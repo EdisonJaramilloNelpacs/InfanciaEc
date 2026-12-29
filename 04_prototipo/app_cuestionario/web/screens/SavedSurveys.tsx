@@ -53,6 +53,7 @@ export function SavedSurveys() {
   return (
     <Message title="Encuestas de este teléfono" actions={
       <>
+        {syncing && <p className="hint" role="status">Puede tardar hasta un minuto. No cierre esta pantalla.</p>}
         {result && <p className={result.ok ? 'sync-ok' : 'warning'} role="status">{result.text}</p>}
         <button className="btn" disabled={syncing || pending.length === 0} onClick={sync}>
           {syncing ? 'Sincronizando…' : pending.length ? `Sincronizar (${pending.length})` : 'Todo está sincronizado'}

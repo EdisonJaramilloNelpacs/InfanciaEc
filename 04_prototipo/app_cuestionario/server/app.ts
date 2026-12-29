@@ -64,7 +64,7 @@ export function createApp(db: Database, config: AppConfig): FastifyInstance {
     })
 
     // Both uploads are open for now: anyone who reaches the address can send.
-    // Give surveyors their own access before publishing.
+    // Accepted for the test with fictitious data; give surveyors their own access before real use.
     api.post('/api/consents', async (request, reply) => {
       const { id, code, accepted, answeredAt } = fields(request.body)
       const answered = isoTime(answeredAt)

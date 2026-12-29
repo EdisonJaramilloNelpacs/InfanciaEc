@@ -2,7 +2,7 @@
 
 Web para hacer encuestas en persona sobre InfanciaEc. Cada encuestador abre la web en su teléfono con un código QR, la instala si quiere y entrevista a una persona tras otra, con o sin internet.
 
-**Estado: etapa 4 (lista para publicar en Vercel y Neon, todavía sin publicar).** Usar solo datos ficticios.
+**Estado: etapa 4 (lista para publicar en Render, todavía sin publicar).** Usar solo datos ficticios.
 
 ## Abrir en la computadora
 
@@ -48,37 +48,22 @@ Por esta vía **no** se prueban el uso sin conexión ni la instalación: los nav
 2. Abra http://localhost:5181 y espere el aviso «Lista para usar sin internet».
 3. Detenga el servidor con Ctrl+C y recargue la página: debe seguir funcionando.
 
-## Publicar en Vercel y Neon
+## Publicar en Render
 
-Se publica desde esta carpeta, sin conectar el repositorio de GitHub: así Vercel recibe solo la aplicación.
+La configuración está en `render.yaml`, en la raíz del repositorio: un servidor y una base PostgreSQL, los dos en Frankfurt.
 
-1. Inicie sesión y cree el proyecto. Si pregunta por conectar un repositorio de Git, responda que no.
+1. Suba los cambios a GitHub, en la rama `main`.
+2. En Render, elija **New > Blueprint** y conecte el repositorio.
+3. Escriba `RESULTS_PASSWORD` cuando la pida: una contraseña nueva, de 12 caracteres o más. Render genera la clave de sesiones y conecta la base.
+4. Pulse **Deploy Blueprint**. Se ejecutan las pruebas, se compila la web y se crean las tablas. Si algo falla, no se publica.
+5. Abra la dirección `https://….onrender.com`. En `/resultados` está el QR para los encuestadores.
 
-   ```powershell
-   npx vercel login
-   npx vercel link
-   ```
+Después, cada cambio de esta carpeta que llegue a `main` se publica solo. Los datos locales no se copian a Render.
 
-2. En el panel de Vercel, instale Neon desde el Marketplace. Elija la región de **Frankfurt** y desactive Auth. Conecte la base al proyecto solo en **Production**. Vercel recibe así `DATABASE_URL`.
-3. Cree la contraseña de resultados. El comando la pide; use una nueva, de 12 caracteres o más.
+El plan gratis sirve solo para probar:
 
-   ```powershell
-   npx vercel env add RESULTS_PASSWORD --environment production
-   ```
-
-4. Genere la clave que protege las sesiones. No hace falta verla ni guardarla.
-
-   ```powershell
-   node -p "crypto.randomBytes(32).toString('hex')" | npx vercel env add SESSION_SECRET --environment production
-   ```
-
-5. Publique. Se ejecutan las pruebas, se crean las tablas y se sube la aplicación. Si falta una variable, se detiene sin publicar.
-
-   ```powershell
-   npx vercel --prod
-   ```
-
-Para publicar cambios, repita solo el paso 5. Los datos locales no se copian a Neon.
+- El servidor se duerme tras 15 minutos sin uso y tarda cerca de un minuto en despertar.
+- La base vence a los 30 días y no tiene copias de seguridad. Descargue el Excel antes, o pase a un plan de pago.
 
 ## iPhone
 
@@ -90,8 +75,7 @@ La aplicación instalada y Safari no comparten lo guardado: hay que instalarla a
 |---|---|
 | `shared/` | Preguntas, saltos, códigos y validación. Los usan la web y el servidor |
 | `web/` | Pantallas en React y guardado en el teléfono (IndexedDB) |
-| `server/` | API en Node con Fastify. En local usa PostgreSQL embebido (PGlite); publicada, usa Neon |
-| `scripts/` | Preparación del paquete que publica Vercel |
+| `server/` | API en Node con Fastify. En local usa PostgreSQL embebido (PGlite); publicada, usa PostgreSQL de Render |
 
 Para cambiar una pregunta, edite `shared/questionnaire.ts` y ejecute `npm test`. No cambie los identificadores (`id`) una vez que haya respuestas reales.
 
@@ -104,7 +88,7 @@ Para cambiar una pregunta, edite `shared/questionnaire.ts` y ejecute `npm test`.
 
 ## Límites de esta etapa
 
-- Los encuestadores no se identifican, y cualquiera que tenga la dirección puede enviar encuestas. Hay que resolverlo antes de publicar.
-- Falta la primera publicación en Vercel y Neon.
+- Los encuestadores no se identifican, y cualquiera que tenga la dirección puede enviar encuestas. Es aceptable solo para la prueba con datos ficticios.
+- Falta la primera publicación en Render.
 - La instalación y el uso sin conexión están sin probar en teléfonos reales: falta una dirección con HTTPS.
 - El aviso que se lee a la persona es provisional: falta la aprobación de FIAP.
