@@ -2,7 +2,7 @@
 
 Web para hacer encuestas en persona sobre InfanciaEc. Cada encuestador abre la web en su teléfono con un código QR, la instala si quiere y entrevista a una persona tras otra, con o sin internet.
 
-**Estado: etapa 3 (servidor y base de datos, en modo local).** Usar solo datos ficticios.
+**Estado: etapa 4 (lista para publicar en Vercel y Neon, todavía sin publicar).** Usar solo datos ficticios.
 
 ## Abrir en la computadora
 
@@ -48,6 +48,38 @@ Por esta vía **no** se prueban el uso sin conexión ni la instalación: los nav
 2. Abra http://localhost:5181 y espere el aviso «Lista para usar sin internet».
 3. Detenga el servidor con Ctrl+C y recargue la página: debe seguir funcionando.
 
+## Publicar en Vercel y Neon
+
+Se publica desde esta carpeta, sin conectar el repositorio de GitHub: así Vercel recibe solo la aplicación.
+
+1. Inicie sesión y cree el proyecto. Si pregunta por conectar un repositorio de Git, responda que no.
+
+   ```powershell
+   npx vercel login
+   npx vercel link
+   ```
+
+2. En el panel de Vercel, instale Neon desde el Marketplace. Elija la región de **Frankfurt** y desactive Auth. Conecte la base al proyecto solo en **Production**. Vercel recibe así `DATABASE_URL`.
+3. Cree la contraseña de resultados. El comando la pide; use una nueva, de 12 caracteres o más.
+
+   ```powershell
+   npx vercel env add RESULTS_PASSWORD --environment production
+   ```
+
+4. Genere la clave que protege las sesiones. No hace falta verla ni guardarla.
+
+   ```powershell
+   node -p "crypto.randomBytes(32).toString('hex')" | npx vercel env add SESSION_SECRET --environment production
+   ```
+
+5. Publique. Se ejecutan las pruebas, se crean las tablas y se sube la aplicación. Si falta una variable, se detiene sin publicar.
+
+   ```powershell
+   npx vercel --prod
+   ```
+
+Para publicar cambios, repita solo el paso 5. Los datos locales no se copian a Neon.
+
 ## iPhone
 
 La aplicación instalada y Safari no comparten lo guardado: hay que instalarla antes de hacer encuestas. Safari puede borrar los datos de páginas que no se usan en 7 días.
@@ -58,7 +90,8 @@ La aplicación instalada y Safari no comparten lo guardado: hay que instalarla a
 |---|---|
 | `shared/` | Preguntas, saltos, códigos y validación. Los usan la web y el servidor |
 | `web/` | Pantallas en React y guardado en el teléfono (IndexedDB) |
-| `server/` | API en Node con Fastify. En local usa PostgreSQL embebido (PGlite); publicada, usará Neon |
+| `server/` | API en Node con Fastify. En local usa PostgreSQL embebido (PGlite); publicada, usa Neon |
+| `scripts/` | Preparación del paquete que publica Vercel |
 
 Para cambiar una pregunta, edite `shared/questionnaire.ts` y ejecute `npm test`. No cambie los identificadores (`id`) una vez que haya respuestas reales.
 
@@ -72,6 +105,6 @@ Para cambiar una pregunta, edite `shared/questionnaire.ts` y ejecute `npm test`.
 ## Límites de esta etapa
 
 - Los encuestadores no se identifican, y cualquiera que tenga la dirección puede enviar encuestas. Hay que resolverlo antes de publicar.
-- El servidor funciona solo en la computadora. Falta conectarlo a Neon y publicarlo en Vercel (etapa 4).
+- Falta la primera publicación en Vercel y Neon.
 - La instalación y el uso sin conexión están sin probar en teléfonos reales: falta una dirección con HTTPS.
 - El aviso que se lee a la persona es provisional: falta la aprobación de FIAP.
