@@ -21,7 +21,8 @@ export function PasswordForm({ children, submitLabel, onSubmit }: {
       setError(
         status === 401 ? 'La contraseña no es correcta.'
         : status === 429 ? 'Hubo demasiados intentos. Espere 15 minutos y vuelva a probar.'
-        : 'No hay conexión con el servidor. Revise su internet y vuelva a probar.',
+        : navigator.onLine ? 'El servidor no responde. Vuelva a probar en unos minutos.'
+        : 'Sin conexión a internet. Conéctese y vuelva a probar.',
       )
     }
     setBusy(false)

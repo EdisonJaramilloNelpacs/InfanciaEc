@@ -1,14 +1,11 @@
 import { surveyCode, uuid } from '../../shared/ids.ts'
-import { QUESTIONNAIRE_VERSION } from '../../shared/questionnaire.ts'
+import { QUESTIONNAIRE_VERSION, QUESTIONS } from '../../shared/questionnaire.ts'
 import type { Survey } from '../../shared/types.ts'
 
 // Every survey is saved first in this browser's IndexedDB, so it works offline.
 // sync.ts sends the agreements and the finished surveys, only when the surveyor taps «Sincronizar».
 const DB_NAME = 'encuestas-infanciaec'
 const STORE = 'surveys'
-
-/** Position before the first question. */
-export const CONDITIONS = 'conditions'
 
 let opening: Promise<IDBDatabase> | undefined
 
@@ -50,9 +47,14 @@ export const getSurvey = (id: string) =>
   })
 
 export async function listSurveys(): Promise<Survey[]> {
-  const all = await run<Survey[]>('readonly', (surveys, done) => {
+  const all = await run<Survey[]>('readwrite', (surveys, done) => {
     const request = surveys.getAll()
-    request.onsuccess = () => done(request.result)
+    request.onsuccess = () => {
+      // Earlier versions stored the people who said no.
+      const refused = (request.result as Survey[]).filter((s) => s.accepted === false)
+      for (const { id } of refused) surveys.delete(id)
+      done(request.result.filter((s: Survey) => !refused.includes(s)))
+    }
   })
   return all.sort((a, b) => b.consentAt.localeCompare(a.consentAt))
 }
@@ -102,13 +104,14 @@ export const needsSurveyUpload = (s: Survey) => s.status === 'finished' && !s.sy
 /** Has something the server does not have yet. */
 export const isPending = (s: Survey) => needsConsentUpload(s) || needsSurveyUpload(s)
 
-export const newSurvey = (accepted: boolean): Survey => ({
+/** Only for people who agreed: after a "no", nothing is stored. */
+export const newSurvey = (): Survey => ({
   id: uuid(),
   code: surveyCode(),
   questionnaireVersion: QUESTIONNAIRE_VERSION,
-  accepted,
-  status: accepted ? 'in_progress' : 'declined',
+  accepted: true,
+  status: 'in_progress',
   answers: {},
-  position: CONDITIONS,
+  position: QUESTIONS[0]!.id,
   consentAt: new Date().toISOString(),
 })

@@ -1,5 +1,5 @@
 import type { Answers, ResultsSummary, Survey, SurveySummary } from '../shared/types.ts'
-import { groupOf } from '../shared/questionnaire.ts'
+import { groupOf, QUESTIONNAIRE_VERSION } from '../shared/questionnaire.ts'
 
 /** The part that pg (published) and PGlite (local) have in common. */
 export interface Database {
@@ -13,13 +13,14 @@ export type StoredSurvey = Pick<Survey, 'id' | 'code' | 'questionnaireVersion' |
 const LOGIN_WINDOW = "interval '15 minutes'"
 const MAX_ATTEMPTS = 20
 
+/** Results cover the current questionnaire only: the same code can be another question in an older one. */
 export function createStore(db: Database) {
   return {
     /** The first answer stays: uploading again changes nothing. */
-    async addConsent(c: { id: string; code: string; accepted: boolean; answeredAt: string }): Promise<void> {
+    async addConsent(c: { id: string; code: string; answeredAt: string }): Promise<void> {
       await db.query(
-        'insert into consents (id, code, accepted, answered_at) values ($1, $2, $3, $4) on conflict (id) do nothing',
-        [c.id, c.code, c.accepted, c.answeredAt],
+        'insert into consents (id, code, accepted, answered_at) values ($1, $2, true, $3) on conflict (id) do nothing',
+        [c.id, c.code, c.answeredAt],
       )
     },
 
@@ -33,21 +34,21 @@ export function createStore(db: Database) {
     },
 
     async summary(): Promise<ResultsSummary> {
-      const { rows: [consents] } = await db.query(
-        'select count(*) filter (where accepted)::int as accepted, count(*) filter (where not accepted)::int as declined from consents',
+      const { rows: [consents] } = await db.query('select count(*)::int as accepted from consents where accepted')
+      const { rows } = await db.query(
+        'select id, code, answers, finished_at from surveys where questionnaire_version = $1 order by finished_at desc', [QUESTIONNAIRE_VERSION],
       )
-      const { rows } = await db.query('select id, code, answers, finished_at from surveys order by finished_at desc')
       const surveys: SurveySummary[] = rows.map((row) => ({
         id: row.id as string,
         code: row.code as string,
         group: groupOf(row.answers),
         finishedAt: row.finished_at.toISOString() as string,
       }))
-      return { accepted: consents.accepted, declined: consents.declined, surveys }
+      return { accepted: consents.accepted, surveys }
     },
 
     async exportRows() {
-      const { rows } = await db.query('select * from surveys order by finished_at')
+      const { rows } = await db.query('select * from surveys where questionnaire_version = $1 order by finished_at', [QUESTIONNAIRE_VERSION])
       return rows.map((row) => ({
         code: row.code as string,
         version: row.questionnaire_version as string,
@@ -60,12 +61,11 @@ export function createStore(db: Database) {
 
     async exportConsents() {
       const { rows } = await db.query(
-        `select c.code, c.accepted, c.answered_at, s.id is not null as finished
-         from consents c left join surveys s on s.id = c.id order by c.answered_at`,
+        `select c.code, c.answered_at, s.id is not null as finished
+         from consents c left join surveys s on s.id = c.id where c.accepted order by c.answered_at`,
       )
       return rows.map((row) => ({
         code: row.code as string,
-        accepted: row.accepted as boolean,
         answeredAt: row.answered_at as Date,
         finished: row.finished as boolean,
       }))

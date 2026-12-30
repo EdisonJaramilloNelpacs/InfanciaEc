@@ -35,7 +35,7 @@ export function createApp(db: Database, config: AppConfig): FastifyInstance {
   const auth = createAuth({ role: ROLE, password: config.resultsPassword, secret: config.secret, hours: 12 })
 
   // No request log: it would record the address of every phone.
-  const app = Fastify({ logger: false, bodyLimit: 64 * 1024 })
+  const app = Fastify({ logger: false, bodyLimit: 256 * 1024 })
   app.register(cookie)
 
   app.addHook('onSend', async (_request, reply) => {
@@ -71,7 +71,8 @@ export function createApp(db: Database, config: AppConfig): FastifyInstance {
       if (typeof accepted !== 'boolean' || !answered || typeof id !== 'string' || !UUID.test(id) || typeof code !== 'string' || !isSurveyCode(code)) {
         return reply.code(400).send({ error: 'invalid' })
       }
-      await store.addConsent({ id, code, accepted, answeredAt: answered })
+      // Phones with an earlier version still send a "no": it is confirmed, so they let it go, but never stored.
+      if (accepted) await store.addConsent({ id, code, answeredAt: answered })
       return { ok: true }
     })
 

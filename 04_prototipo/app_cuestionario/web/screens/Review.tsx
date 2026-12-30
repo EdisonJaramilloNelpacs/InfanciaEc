@@ -30,7 +30,7 @@ export function Review({ survey, warning, onBack, onEdit, onFinish, onExit }: {
             {questions.filter((q) => q.section === section).map((q) => (
               <button key={q.id} type="button" onClick={() => onEdit(q.id)}>
                 <span>{q.text}</span>
-                <b>{describeAnswer(q, survey.answers[q.id])}</b>
+                <b>{describeAnswer(q, survey.answers[q.id], survey.answers)}</b>
               </button>
             ))}
           </section>

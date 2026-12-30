@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { firstPending, visibleQuestions } from '../shared/flow.ts'
+import { firstPending, optionsFor, visibleQuestions } from '../shared/flow.ts'
 import { isSurveyCode, surveyCode } from '../shared/ids.ts'
 import type { Answers } from '../shared/types.ts'
 import { createApp } from './app.ts'
@@ -20,13 +20,13 @@ function complete(given: Answers = {}): Answers {
   const answers: Answers = {}
   for (let id = firstPending(answers); id; id = firstPending(answers)) {
     const question = visibleQuestions(answers).find((q) => q.id === id)!
-    answers[id] = given[id] ?? (question.kind === 'text' ? { text: 'Texto de prueba' } : { selected: [question.options[0]!.id] })
+    answers[id] = given[id] ?? (question.kind === 'text' ? { text: 'Texto de prueba' } : { selected: [optionsFor(question, answers)[0]!.id] })
   }
   return answers
 }
 
 const survey = (extra: object = {}) => ({
-  id: crypto.randomUUID(), code: surveyCode(), questionnaireVersion: 'v03', answers: complete(),
+  id: crypto.randomUUID(), code: surveyCode(), questionnaireVersion: 'v05', answers: complete(),
   consentAt: new Date(Date.now() - HOUR).toISOString(), finishedAt: new Date().toISOString(), ...extra,
 })
 
@@ -60,7 +60,7 @@ describe('access to results', () => {
       expect((await results('surveys', bad)).statusCode).toBe(401)
       expect((await results('export.xlsx', bad)).statusCode).toBe(401)
     }
-    expect((await results('surveys')).json()).toEqual({ accepted: 0, declined: 0, surveys: [] })
+    expect((await results('surveys')).json()).toEqual({ accepted: 0, surveys: [] })
   })
 
   it('sets a protected cookie only with the right password', async () => {
@@ -93,10 +93,11 @@ describe('access to results', () => {
 describe('agreement', () => {
   const answer = (accepted: unknown, extra: object = {}) => ({ id: crypto.randomUUID(), code: surveyCode(), accepted, answeredAt: new Date().toISOString(), ...extra })
 
-  it('stores both yes and no, once each', async () => {
-    const no = answer(false)
-    for (const payload of [answer(true), no, no, { ...no, accepted: true }]) expect((await consent(payload)).statusCode).toBe(200)
-    expect((await results('surveys')).json()).toEqual({ accepted: 1, declined: 1, surveys: [] })
+  it('stores a yes once, and never a no', async () => {
+    const yes = answer(true)
+    for (const payload of [yes, yes, answer(false)]) expect((await consent(payload)).statusCode).toBe(200)
+    expect((await results('surveys')).json()).toEqual({ accepted: 1, surveys: [] })
+    expect((await db.query('select id from consents')).rows).toEqual([{ id: yes.id }])
   })
 
   it('rejects anything that is not a clear yes or no', async () => {
@@ -108,7 +109,7 @@ describe('agreement', () => {
   it('counts surveys stored before agreements existed', async () => {
     await send(survey())
     await db.exec(SCHEMA)
-    expect((await results('surveys')).json()).toMatchObject({ accepted: 1, declined: 0 })
+    expect((await results('surveys')).json()).toMatchObject({ accepted: 1 })
   })
 })
 
@@ -117,15 +118,18 @@ describe('surveys', () => {
     const s = survey()
     expect((await send(s)).statusCode).toBe(200)
     expect((await send(s)).statusCode).toBe(200)
-    expect((await results('surveys')).json().surveys).toMatchObject([{ code: s.code, group: 'A' }])
+    expect((await results('surveys')).json().surveys).toMatchObject([{ code: s.code, group: 'A-G' }])
   })
 
   it('rejects data that does not match the questionnaire', async () => {
     const good = complete()
     const cases: object[] = [
-      { answers: { ...good, F1: { selected: ['no_existe'] } } },
-      { answers: { ...good, F1: { selected: ['0_6m', '7_12m'] } } },
-      { answers: { ...good, F1: { skipped: true } } },
+      { answers: { ...good, F2: { selected: ['no_existe'] } } },
+      { answers: { ...good, F2: { selected: ['madre', 'padre'] } } },
+      { answers: { ...good, F1r: { selected: ['B'] } } }, // not the age given
+      { answers: { ...good, F2: { selected: ['madre'], details: { madre: 'x' } } } },
+      { answers: { ...good, N1: { selected: ['agua', 'higiene', 'vacunas', 'recetas'] } } },
+      { answers: { ...good, P1: { selected: ['no'] } } }, { answers: { P1: { selected: ['no'] } } },
       { answers: { ...good, F2: undefined } },
       { answers: { ...good, extra: { text: 'x' } } },
       { answers: [] }, { answers: null }, { id: 'x' }, { code: '1712345678' },
@@ -135,15 +139,22 @@ describe('surveys', () => {
     expect((await results('surveys')).json().surveys).toEqual([])
   })
 
+  it('leaves surveys of an older questionnaire out of the results', async () => {
+    await send(survey())
+    await db.exec("update surveys set questionnaire_version = 'v03'")
+    expect((await results('surveys')).json().surveys).toEqual([])
+    expect((await results('export.xlsx')).statusCode).toBe(200)
+  })
+
   it('tells an unknown questionnaire version apart, so the phone keeps the survey', async () => {
     expect((await send(survey({ questionnaireVersion: 'v99' }))).statusCode).toBe(422)
   })
 })
 
 it('exports the surveys to Excel', async () => {
-  await consent({ id: crypto.randomUUID(), code: surveyCode(), accepted: false, answeredAt: new Date().toISOString() })
-  await send(survey({ answers: complete({ I5: { selected: ['otro'], text: '=1+1' }, I7: { skipped: true } }) }))
-  await send(survey({ answers: complete({ F1: { selected: ['4_6a'] }, I1: { selected: ['no_conoce'] } }) }))
+  await consent({ id: crypto.randomUUID(), code: surveyCode(), accepted: true, answeredAt: new Date().toISOString() })
+  await send(survey({ answers: complete({ I5: { selected: ['letras', 'otro'], details: { otro: '=1+1' } }, I7: { skipped: true } }) }))
+  await send(survey({ answers: complete({ P3a: { selected: ['no'] }, F1i: { selected: ['4_6a'] }, I1: { selected: ['6'] } }) }))
   const file = await results('export.xlsx')
   expect(file.statusCode).toBe(200)
   expect(file.headers['content-disposition']).toContain('encuestas_')

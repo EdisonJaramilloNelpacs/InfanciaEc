@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { firstPending, nextPosition, previousPosition, pruneAnswers, REVIEW, visibleQuestions } from '../../shared/flow.ts'
-import { QUESTIONS } from '../../shared/questionnaire.ts'
+import { CLOSED, firstPending, isClosed, nextPosition, previousPosition, pruneAnswers, REVIEW, visibleQuestions } from '../../shared/flow.ts'
+import { QUESTIONNAIRE_VERSION } from '../../shared/questionnaire.ts'
 import type { Answer, Answers, Survey } from '../../shared/types.ts'
 import { navigate } from '../lib/router.tsx'
-import { CONDITIONS, discardUnfinished, getSurvey, isPending, saveProgress } from '../lib/store.ts'
+import { discardUnfinished, getSurvey, isPending, saveProgress } from '../lib/store.ts'
 import { useSurveys } from '../lib/sync.ts'
-import { Conditions } from './Conditions.tsx'
 import { Message } from './Message.tsx'
 import { OfflineNotice } from './Offline.tsx'
-import { QuestionScreen } from './QuestionScreen.tsx'
+import { QuestionScreen, SurveyBar } from './QuestionScreen.tsx'
 import { Review } from './Review.tsx'
 
 const goToSaved = () => navigate('/guardadas')
@@ -60,26 +59,6 @@ export function SurveyScreen({ id }: { id: string }) {
     </div>
   )
 
-  if (survey.status === 'declined') {
-    return (
-      <Message
-        title="Encuesta no realizada"
-        actions={
-          <>
-            <button className="btn" onClick={() => navigate('/')}>Nueva encuesta</button>
-            <button className="btn btn-quiet" onClick={goToSaved}>Ver encuestas guardadas</button>
-          </>
-        }
-      >
-        <UploadNotice id={id} />
-        <p>Quedó registrado que la persona no está de acuerdo. No se guardó ningún otro dato.</p>
-        <p>Código del registro:</p>
-        <p className="code code-long">{survey.code}</p>
-        <p>Agradezca a la persona por su tiempo.</p>
-      </Message>
-    )
-  }
-
   if (survey.status === 'finished') {
     return (
       <Message
@@ -100,20 +79,47 @@ export function SurveyScreen({ id }: { id: string }) {
     )
   }
 
-  if (survey.position === CONDITIONS) {
+  const discard = () => discardUnfinished(id).then(() => navigate('/'), () => setSaveFailed(true))
+
+  if (survey.questionnaireVersion !== QUESTIONNAIRE_VERSION) {
     return (
-      <Conditions
-        code={survey.code}
-        onExit={goToSaved}
-        onStart={() => update({ position: QUESTIONS[0]!.id })}
-        onReject={() => discardUnfinished(id).then(() => navigate('/'), () => setSaveFailed(true))}
-      />
+      <Message
+        title="Las preguntas cambiaron"
+        actions={
+          <>
+            <button className="btn" onClick={discard}>Borrar y empezar otra</button>
+            <button className="btn btn-quiet" onClick={goToSaved}>Ver encuestas guardadas</button>
+          </>
+        }
+      >
+        {saveWarning}
+        <p>Esta encuesta se empezó con el cuestionario anterior y no se puede continuar.</p>
+      </Message>
     )
   }
 
   const warning = saveWarning || <OfflineNotice />
   const questions = visibleQuestions(survey.answers)
   const question = questions.find((q) => q.id === survey.position)
+
+  if (!question && isClosed(survey.answers)) {
+    return (
+      <Message
+        title="La encuesta termina aquí"
+        actions={
+          <>
+            <button className="btn" onClick={discard}>Terminar aquí</button>
+            <button className="btn btn-quiet" onClick={() => update({ position: previousPosition(CLOSED, survey.answers) })}>Corregir la respuesta</button>
+          </>
+        }
+      >
+        <SurveyBar code={survey.code} onExit={goToSaved} />
+        {warning}
+        <p>Con esta respuesta, la persona no cumple las condiciones para continuar.</p>
+        <p>Agradézcale por su tiempo. Se borrarán estas respuestas y solo quedará registrado que estuvo de acuerdo con participar.</p>
+      </Message>
+    )
+  }
 
   if (!question) {
     return (
@@ -134,7 +140,7 @@ export function SurveyScreen({ id }: { id: string }) {
   }
 
   function goOn(answers: Answers) {
-    if (!editing) return update({ answers, position: nextPosition(question!.id, answers) })
+    if (!editing || isClosed(answers)) return update({ answers, position: nextPosition(question!.id, answers) })
     // After an edit, stop only at questions the change opened; otherwise return to the review.
     const pending = firstPending(answers)
     if (!pending) setEditing(false)
@@ -147,13 +153,14 @@ export function SurveyScreen({ id }: { id: string }) {
       key={question.id}
       question={question}
       questions={questions}
-      answer={survey.answers[question.id]}
+      answers={survey.answers}
       code={survey.code}
       warning={warning}
       nextLabel={editing ? 'Guardar cambio' : 'Siguiente'}
       onExit={goToSaved}
       onChange={(answer: Answer) => update({ answers: { ...survey.answers, [question.id]: answer } })}
       onNext={() => goOn(survey.answers)}
+      onUnknown={() => goOn({ ...survey.answers, [question.id]: { text: 'No sabe' } })}
       onSkip={() => goOn({ ...survey.answers, [question.id]: { skipped: true } })}
       onBack={back && !editing ? () => update({ position: back }) : undefined}
     />

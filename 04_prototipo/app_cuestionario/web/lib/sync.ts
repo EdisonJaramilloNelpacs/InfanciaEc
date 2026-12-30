@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { QUESTIONNAIRE_VERSION } from '../../shared/questionnaire.ts'
 import type { Survey } from '../../shared/types.ts'
 import { api, ApiError } from './api.ts'
 import { isPending, listSurveys, markUpload, needsConsentUpload, needsSurveyUpload } from './store.ts'
@@ -19,8 +20,9 @@ async function upload(survey: Survey): Promise<'sent' | 'rejected'> {
     }
     return 'sent'
   } catch (error) {
-    // Only invalid data will never be accepted. Everything else can work later.
-    if (!(error instanceof ApiError) || error.status !== 400) throw error
+    // Only invalid data and old questionnaires will never be accepted. Everything else can work later.
+    const old = questionnaireVersion !== QUESTIONNAIRE_VERSION
+    if (!(error instanceof ApiError) || !(error.status === 400 || (error.status === 422 && old))) throw error
     await markUpload(id, { rejected: true })
     return 'rejected'
   }

@@ -14,7 +14,7 @@ create table if not exists surveys (
 -- Not filled for now: surveyors have no sign-in yet. Databases created before that required it.
 alter table surveys alter column surveyor drop not null;
 
--- Every person asked, whether they agreed or not. Same id as the survey, if there is one.
+-- People who agreed. A "no" is never stored; the column stays from an earlier version. Same id as the survey, if there is one.
 create table if not exists consents (
   id           uuid primary key,
   code         text not null,

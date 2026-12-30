@@ -2,7 +2,7 @@
 
 Web para hacer encuestas en persona sobre InfanciaEc. Cada encuestador abre la web en su teléfono con un código QR, la instala si quiere y entrevista a una persona tras otra, con o sin internet.
 
-**Estado: etapa 4 (lista para publicar en Render, todavía sin publicar).** Usar solo datos ficticios.
+**Estado: piloto técnico, publicado en https://encuestas-infanciaec.onrender.com.** Cuestionario v05. Usar solo datos ficticios.
 
 ## Abrir en la computadora
 
@@ -22,17 +22,17 @@ La base de datos local se guarda en `.data/`. Para empezar de cero, detenga el s
 ## Cómo funciona
 
 1. El encuestador escanea el QR, con internet la primera vez. La web abre directo en «Nueva encuesta».
-2. Lee el aviso y pregunta «¿Está de acuerdo con realizar la encuesta?». La respuesta, sí o no, se guarda en ese momento. Si es no, termina ahí y no se guarda ningún otro dato.
-3. Si es sí, confirma dos condiciones: mayor de 18 años y a cargo de una niña o un niño de 0 a 6 años.
+2. Lee el aviso y pregunta «¿Está de acuerdo con realizar la encuesta?». Si es sí, queda guardado en ese momento. Si es no, termina ahí y no se guarda nada, ni en el teléfono ni en la base.
+3. Si es sí, siguen las preguntas de filtro (P1 a P3b). Quien no cumple las condiciones, o no confirma una etapa en F1r, termina ahí: se borran sus respuestas y queda solo el sí.
 4. Cada registro recibe un código, por ejemplo `ENC-20261229143005-7K3F`: año, mes, día, hora, minuto y segundo del teléfono, y 4 caracteres al azar. No se piden nombre ni cédula.
 5. Cada respuesta se guarda en el teléfono. Se puede pausar y continuar después desde «Encuestas de este teléfono».
-6. Nada se envía solo. En «Encuestas de este teléfono», el botón «Sincronizar» comprueba la conexión y envía a la base de datos las respuestas sí o no y las encuestas terminadas. Sin internet, avisa y todo sigue guardado en el teléfono.
+6. Nada se envía solo. En «Encuestas de este teléfono», el botón «Sincronizar» comprueba la conexión y envía a la base de datos los consentimientos y las encuestas terminadas. Sin internet, avisa y todo sigue guardado en el teléfono.
 7. Cuando el servidor confirma, las respuestas se borran del teléfono y queda solo el código.
 
 ## Resultados
 
 - El acceso dura 12 horas. Tras 20 intentos en 15 minutos, el ingreso se bloquea hasta que pase ese tiempo.
-- El Excel trae tres hojas: «Respuestas», con una fila por encuesta; «Detalle», con una fila por opción elegida, para tablas dinámicas; y «Participación», con una fila por persona consultada, haya aceptado o no.
+- El Excel trae tres hojas: «Respuestas», con una fila por encuesta; «Detalle», con una fila por opción elegida, para tablas dinámicas; y «Participación», con una fila por persona que aceptó.
 
 ## Probar en un teléfono
 
@@ -79,16 +79,29 @@ La aplicación instalada y Safari no comparten lo guardado: hay que instalarla a
 
 Para cambiar una pregunta, edite `shared/questionnaire.ts` y ejecute `npm test`. No cambie los identificadores (`id`) una vez que haya respuestas reales.
 
-## Diferencias con el formulario v03
+## Cuestionario v05
 
-- F3 se divide en dos pantallas: región (F3a) y zona (F3b).
-- Las preguntas generales 1 a 10 se identifican como G1 a G10.
-- Quien no tiene teléfono no ve la G2, sobre los problemas con el teléfono.
-- «Qué decide en el diseño de la app» no se muestra.
+Fuente: `00_gestion/Entregables Nelpacs/Final Etapa 1/InfanciaEc_Encuesta_Grupos_Focales_Final_v05.docx`, páginas 2 a 12. Los códigos son los del documento.
+
+| Tramo | Cuándo aparece |
+|---|---|
+| Perfil y etapa (P, F) | Siempre. F1r ofrece solo las etapas que corresponden a la persona |
+| Uso de la aplicación (I3 a I7, T, D, C) | Si la usó: I1 en 1, 4 o 7, o I1a en «Sí». De D1 a D9 se hace solo la de la tarea de T1 |
+| Barreras (I9) | Si nunca la usó o falló el registro |
+| Teléfono y necesidades (U, N) | Siempre. Sin teléfono, de U1 pasa a U3 |
+| Etapa (G, A o B) | Solo la ruta de F1r. B6 y B7 a los 2 años; B8 y B9 de 3 a 6 años |
+
+Diferencias con el documento:
+
+- «NR» es el botón «Prefiere no responder». «NS» es la opción «No sé».
+- Las preguntas con dos respuestas en una casilla se dividen: F1i2 (edad cumplida), F3a2 (cantón), I2a (primer medio), I4a (situación de uso), A1b, y A9a a A9c.
+- N1 invierte el orden de los temas en cerca de la mitad de las encuestas.
+- No se pide el registro del equipo (fase, modalidad, equipo e idioma de la sesión). El código ENC reemplaza al folio y a la fecha.
+- No se incluyen la guía del grupo focal (M1 a M5) ni el ejercicio opcional (E0 a E5).
+
+Los resultados y el Excel muestran solo encuestas de la versión actual. Las de versiones anteriores siguen en la base.
 
 ## Límites de esta etapa
 
 - Los encuestadores no se identifican, y cualquiera que tenga la dirección puede enviar encuestas. Es aceptable solo para la prueba con datos ficticios.
-- Falta la primera publicación en Render.
-- La instalación y el uso sin conexión están sin probar en teléfonos reales: falta una dirección con HTTPS.
 - El aviso que se lee a la persona es provisional: falta la aprobación de FIAP.

@@ -8,7 +8,7 @@ import { InstallHelp, OfflineNotice, OfflineReady } from './Offline.tsx'
 
 function uploadLabel(s: Survey): string {
   const upload = s.rejected ? 'no se pudo sincronizar' : isPending(s) ? 'por sincronizar' : 'sincronizada'
-  return s.status === 'declined' ? `No está de acuerdo, ${upload}` : `Terminada, ${upload}`
+  return `Terminada, ${upload}`
 }
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -31,7 +31,7 @@ export function SavedSurveys() {
 
   const unfinished = surveys?.filter((s) => s.status === 'in_progress') ?? []
   const pending = surveys?.filter(isPending) ?? []
-  const done = surveys?.filter((s) => s.status === 'finished' || s.status === 'declined') ?? []
+  const done = surveys?.filter((s) => s.status === 'finished') ?? []
 
   async function sync() {
     setSyncing(true)

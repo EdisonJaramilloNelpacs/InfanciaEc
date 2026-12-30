@@ -12,6 +12,7 @@ export function Message({ title, children, actions, tone = 'ficha' }: {
   return (
     <main className="phone" data-section={tone}>
       <header className="hero hero-tall">
+        <img className="logo" src="/logo.png" alt="InfanciaEc" width={52} height={52} />
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
       </header>
       <div className="body prose">{children}</div>
@@ -19,5 +20,3 @@ export function Message({ title, children, actions, tone = 'ficha' }: {
     </main>
   )
 }
-
-export const TestBanner = () => <p className="banner">Versión de prueba. Use solo datos ficticios.</p>
