@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { CLOSED, firstPending, isAnswered, isClosed, nextPosition, optionsFor, previousPosition, progressOf, pruneAnswers, REVIEW, toggleOption, visibleQuestions } from './flow.ts'
 import { groupOf, OLDER_VERSIONS, QUESTIONNAIRE_VERSION, QUESTIONS } from './questionnaire.ts'
 import type { Answer, Answers, ChoiceQuestion } from './types.ts'
-import { cleanAnswers } from './validate.ts'
+import { carryOver, cleanAnswers } from './validate.ts'
 
 const pick = (...selected: string[]): Answer => ({ selected })
 const skipped: Answer = { skipped: true }
@@ -194,6 +194,16 @@ describe('answers', () => {
     expect(Object.keys(pruneAnswers(changed)).filter((id) => /^[ITDC]\d/.test(id))).toEqual(['I1'])
     expect(firstPending({ ...changed, I1: pick('5') })).toBe('I9')
   })
+})
+
+it('continues a paused survey with the answers that are still valid', () => {
+  const answers = complete({ ...pregnant, F4: pick('kichwa'), I1: pick('5') })
+  expect(carryOver(answers)).toEqual(answers)
+  const paused = { ...answers, REMOVED: { text: 'x' }, F4: pick('gone'), F2: pick('madre'), N1: pick('agua', 'higiene', 'vacunas', 'recetas') }
+  const kept = carryOver(paused)
+  expect(firstPending(kept)).toBe('F4')
+  for (const id of ['REMOVED', 'F4', 'F2', 'N1']) expect(kept).not.toHaveProperty(id)
+  expect(kept.I1).toEqual(pick('5'))
 })
 
 it('every random interview reaches an end that the server accepts', () => {

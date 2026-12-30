@@ -34,8 +34,20 @@ export interface SyncResult {
   stopped?: 'no_internet' | 'no_server'
 }
 
+let syncing = false
+export const isSyncing = () => syncing
+
 /** Runs only when the surveyor asks for it. Repeating it never creates duplicates. */
 export async function syncSurveys(): Promise<SyncResult> {
+  syncing = true
+  try {
+    return await sendAll()
+  } finally {
+    syncing = false
+  }
+}
+
+async function sendAll(): Promise<SyncResult> {
   const result: SyncResult = { sent: 0, failed: 0 }
   if (!navigator.onLine) return { ...result, stopped: 'no_internet' }
   for (const survey of (await listSurveys()).filter(isPending)) {

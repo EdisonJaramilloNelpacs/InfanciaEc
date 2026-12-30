@@ -83,11 +83,11 @@ Si agrega, quita o cambia preguntas u opciones, suba `QUESTIONNAIRE_VERSION` y a
 
 ## Actualizar los teléfonos
 
-La aplicación busca una versión nueva al abrirse, al volver a la pantalla, al recuperar internet y cada hora. Cuando la tiene descargada, muestra «Hay una versión nueva» con el botón «Actualizar ahora». No aparece en medio de una encuesta.
+Se actualizan solos. La aplicación busca una versión nueva al abrirse, al volver a la pantalla, al recuperar internet y cada hora. Cuando la tiene descargada, se vuelve a abrir con ella y muestra «La aplicación se actualizó». Durante una encuesta espera a que termine o se pause.
 
 - Lo guardado en el teléfono no se borra al actualizar.
 - Las encuestas terminadas con el cuestionario anterior se pueden sincronizar después. Quedan en la base, fuera de la lista de resultados y del Excel.
-- Una encuesta sin terminar no se puede continuar si cambió el cuestionario.
+- Una encuesta pausada continúa con las preguntas nuevas y conserva las respuestas que siguen siendo válidas.
 
 ## Cuestionario v05
 

@@ -8,11 +8,15 @@ export default defineConfig({
     react(),
     localApi(),
     VitePWA({
-      // A new version waits until every tab is closed, so it never reloads a questionnaire in progress.
-      registerType: 'prompt',
+      // A new version takes over at once. web/lib/update.ts reopens the app, never during a survey.
+      registerType: 'autoUpdate',
       injectRegister: 'script-defer',
       includeAssets: ['apple-touch-icon.png'],
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        importScripts: ['/sw-update.js'],
+        globIgnores: ['sw-update.js'],
         globPatterns: ['**/*.{js,css,html,woff2,png}'],
         navigateFallbackDenylist: [/^\/api\//],
       },

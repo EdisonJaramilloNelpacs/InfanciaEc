@@ -110,8 +110,6 @@ textarea { resize: vertical; display: block; }
 .is-ready::before { background: currentColor; }
 .help summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; color: var(--c); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .help ol { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 6px; }
-.update { background: #35346e; color: #fff; border-radius: 20px; padding: 16px; display: grid; gap: 12px; font-size: 1rem; }
-.update .btn { background: #fdbc00; color: #1e2f3a; }
 .notice p + p { margin-top: 6px; }
 .error { color: var(--alert); font-size: 1rem; font-weight: 700; }
 a.link { display: inline-flex; align-items: center; justify-self: start; padding: 0; }

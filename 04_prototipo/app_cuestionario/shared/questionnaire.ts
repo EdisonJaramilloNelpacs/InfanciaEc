@@ -6,7 +6,9 @@ import type { Answers, Condition, Group, Option, Question, SectionId } from './t
 export const QUESTIONNAIRE_VERSION = 'v05'
 /** When questions or options change, raise the version and add the previous one here:
     phones can still hold finished surveys made with it. */
-export const OLDER_VERSIONS = ['v03']
+/** Its codes meant other questions, so a survey started with it cannot go on. */
+export const TRIAL_VERSION = 'v03'
+export const OLDER_VERSIONS = [TRIAL_VERSION]
 
 export const SECTIONS: Record<SectionId, string> = {
   ficha: 'Perfil y etapa',

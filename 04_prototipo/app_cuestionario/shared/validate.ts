@@ -33,6 +33,17 @@ function cleanAnswer(question: Question, raw: unknown, answers: Answers): Answer
   return Object.keys(clean).length ? { selected, details: clean } : { selected }
 }
 
+/** Continues a paused survey after the questions changed: keeps every answer that is still valid. */
+export function carryOver(old: Answers): Answers {
+  const answers: Answers = {}
+  // A kept answer can only open questions further on, so the ones already seen do not move.
+  for (let i = 0, question; (question = visibleQuestions(answers)[i]); i++) {
+    const answer = cleanAnswer(question, old[question.id], answers)
+    if (answer) answers[question.id] = answer
+  }
+  return answers
+}
+
 const isShort = (value: unknown): value is string => typeof value === 'string' && value.length <= 60
 
 /** For a previous questionnaire, whose questions are no longer known here: checks only the shape and the size. */

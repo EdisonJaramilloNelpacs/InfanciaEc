@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { CLOSED, firstPending, isClosed, nextPosition, previousPosition, pruneAnswers, REVIEW, visibleQuestions } from '../../shared/flow.ts'
-import { QUESTIONNAIRE_VERSION } from '../../shared/questionnaire.ts'
+import { QUESTIONNAIRE_VERSION, TRIAL_VERSION } from '../../shared/questionnaire.ts'
 import type { Answer, Answers, Survey } from '../../shared/types.ts'
+import { carryOver } from '../../shared/validate.ts'
 import { navigate } from '../lib/router.tsx'
 import { discardUnfinished, getSurvey, isPending, saveProgress } from '../lib/store.ts'
 import { useSurveys } from '../lib/sync.ts'
@@ -26,6 +27,10 @@ export function SurveyScreen({ id }: { id: string }) {
       if (!active) return
       latest.current = found
       setSurvey(found ?? null)
+      if (found?.status !== 'in_progress' || found.questionnaireVersion === QUESTIONNAIRE_VERSION || found.questionnaireVersion === TRIAL_VERSION) return
+      // The app updated itself while this survey was paused: go on from the first question left to answer.
+      const answers = carryOver(found.answers)
+      update({ questionnaireVersion: QUESTIONNAIRE_VERSION, answers, position: isClosed(answers) ? CLOSED : firstPending(answers) ?? REVIEW })
     }, () => active && setSurvey(null))
     return () => { active = false }
   }, [id])
@@ -81,7 +86,7 @@ export function SurveyScreen({ id }: { id: string }) {
 
   const discard = () => discardUnfinished(id).then(() => navigate('/'), () => setSaveFailed(true))
 
-  if (survey.questionnaireVersion !== QUESTIONNAIRE_VERSION) {
+  if (survey.questionnaireVersion === TRIAL_VERSION) {
     return (
       <Message
         title="Las preguntas cambiaron"
