@@ -60,7 +60,7 @@ describe('access to results', () => {
       expect((await results('surveys', bad)).statusCode).toBe(401)
       expect((await results('export.xlsx', bad)).statusCode).toBe(401)
     }
-    expect((await results('surveys')).json()).toEqual({ accepted: 0, surveys: [] })
+    expect((await results('surveys')).json()).toEqual({ accepted: 0, surveys: [], older: 0 })
   })
 
   it('sets a protected cookie only with the right password', async () => {
@@ -96,7 +96,7 @@ describe('agreement', () => {
   it('stores a yes once, and never a no', async () => {
     const yes = answer(true)
     for (const payload of [yes, yes, answer(false)]) expect((await consent(payload)).statusCode).toBe(200)
-    expect((await results('surveys')).json()).toEqual({ accepted: 1, surveys: [] })
+    expect((await results('surveys')).json()).toEqual({ accepted: 1, surveys: [], older: 0 })
     expect((await db.query('select id from consents')).rows).toEqual([{ id: yes.id }])
   })
 
@@ -139,11 +139,15 @@ describe('surveys', () => {
     expect((await results('surveys')).json().surveys).toEqual([])
   })
 
-  it('leaves surveys of an older questionnaire out of the results', async () => {
-    await send(survey())
-    await db.exec("update surveys set questionnaire_version = 'v03'")
-    expect((await results('surveys')).json().surveys).toEqual([])
+  it('keeps surveys made with an older questionnaire, apart from the results', async () => {
+    const old = survey({ questionnaireVersion: 'v03', answers: { F1: { selected: ['0_6m'] }, I7: { text: 'Texto' }, G9: { skipped: true } } })
+    expect((await send(old)).statusCode).toBe(200)
+    expect((await results('surveys')).json()).toMatchObject({ surveys: [], older: 1 })
+    expect((await db.query('select questionnaire_version as v, answers from surveys')).rows).toEqual([{ v: 'v03', answers: old.answers }])
     expect((await results('export.xlsx')).statusCode).toBe(200)
+    for (const answers of [null, [], {}, { F1: 'x' }, { F1: { text: 'x'.repeat(2001) } }, { F1: { selected: [1] } }]) {
+      expect((await send(survey({ questionnaireVersion: 'v03', answers }))).statusCode, JSON.stringify(answers).slice(0, 40)).toBe(400)
+    }
   })
 
   it('tells an unknown questionnaire version apart, so the phone keeps the survey', async () => {

@@ -4,7 +4,7 @@ import { Link, navigate } from '../lib/router.tsx'
 import { discardUnfinished, isPending } from '../lib/store.ts'
 import { syncSurveys, useSurveys, type SyncResult } from '../lib/sync.ts'
 import { Message } from './Message.tsx'
-import { InstallHelp, OfflineNotice, OfflineReady } from './Offline.tsx'
+import { InstallHelp, OfflineNotice, OfflineReady, UpdateNotice } from './Offline.tsx'
 
 function uploadLabel(s: Survey): string {
   const upload = s.rejected ? 'no se pudo sincronizar' : isPending(s) ? 'por sincronizar' : 'sincronizada'
@@ -61,6 +61,7 @@ export function SavedSurveys() {
         <button className="btn btn-quiet" onClick={() => navigate('/')}>Nueva encuesta</button>
       </>
     }>
+      <UpdateNotice />
       <OfflineNotice />
       {failed && <p className="warning" role="alert">El navegador no permite guardar datos. Abra esta página en una ventana normal, no en modo privado.</p>}
       {pending.length > 0 && (

@@ -4,7 +4,7 @@ import { Link, navigate } from '../lib/router.tsx'
 import { isPending, newSurvey, saveProgress } from '../lib/store.ts'
 import { useSurveys } from '../lib/sync.ts'
 import { Message } from './Message.tsx'
-import { InstallHelp, OfflineNotice } from './Offline.tsx'
+import { InstallHelp, OfflineNotice, UpdateNotice } from './Offline.tsx'
 
 /** The app opens here. After a "no", nothing is stored on the phone or the server. */
 export function NewSurvey() {
@@ -48,6 +48,7 @@ export function NewSurvey() {
       title="Nueva encuesta"
       actions={<button className="btn" disabled={accepted === undefined} onClick={save}>Continuar</button>}
     >
+      <UpdateNotice />
       <OfflineNotice />
       {failed && <p className="warning" role="alert">No se pudo guardar en este teléfono. Abra la página en una ventana normal, no en modo privado.</p>}
       <p className="note"><b>Para usted:</b> Haga la encuesta en privado. Verifique que nadie más de ese hogar haya participado. Lea también la hoja informativa y resuelva las dudas.</p>

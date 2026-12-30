@@ -1,8 +1,28 @@
+import { useState } from 'react'
 import { isApplePhone, isInstalled, useInstall, useOfflineStatus, useOnline } from '../lib/device.ts'
+import { useSurveys } from '../lib/sync.ts'
+import { useUpdate } from '../lib/update.ts'
 
 export function OfflineNotice() {
   return useOnline() ? null : (
     <p className="notice" role="status">Sin conexión. Puede seguir: la encuesta se guarda en este teléfono.</p>
+  )
+}
+
+/** Not shown during a survey: updating can wait until it ends. */
+export function UpdateNotice() {
+  const update = useUpdate()
+  const [updating, setUpdating] = useState(false)
+  const unfinished = useSurveys().surveys?.filter((s) => s.status === 'in_progress').length ?? 0
+  if (!update) return null
+  return (
+    <section className="update" role="status">
+      <p><b>Hay una versión nueva de la aplicación.</b> Actualice para tener las últimas preguntas y mejoras. Las encuestas guardadas no se borran.</p>
+      {unfinished > 0 && (
+        <p>Antes, termine {unfinished === 1 ? 'la encuesta que dejó' : `las ${unfinished} encuestas que dejó`} sin terminar. Si las preguntas cambiaron, no se podrá continuar.</p>
+      )}
+      <button className="btn" disabled={updating} onClick={() => { setUpdating(true); update() }}>{updating ? 'Actualizando…' : 'Actualizar ahora'}</button>
+    </section>
   )
 }
 

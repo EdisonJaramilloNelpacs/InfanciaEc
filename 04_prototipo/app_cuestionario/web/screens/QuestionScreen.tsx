@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react'
-import { isAnswered, optionsFor, toggleOption } from '../../shared/flow.ts'
-import { QUESTIONS, SECTIONS } from '../../shared/questionnaire.ts'
+import { isAnswered, optionsFor, progressOf, toggleOption } from '../../shared/flow.ts'
+import { SECTIONS } from '../../shared/questionnaire.ts'
 import type { Answer, Answers, ChoiceQuestion, Option, Question, SectionId } from '../../shared/types.ts'
 import { useHeadingFocus } from '../lib/useHeadingFocus.ts'
 
 interface Props {
   question: Question
-  questions: Question[]
   answers: Answers
   code: string
   warning: ReactNode
@@ -19,7 +18,7 @@ interface Props {
   onExit: () => void
 }
 
-export function QuestionScreen({ question, questions, answers, code, warning, nextLabel, onChange, onNext, onUnknown, onSkip, onBack, onExit }: Props) {
+export function QuestionScreen({ question, answers, code, warning, nextLabel, onChange, onNext, onUnknown, onSkip, onBack, onExit }: Props) {
   const heading = useHeadingFocus(question.id)
   const answer = answers[question.id]
   const ready = isAnswered(question, answer, answers) && !answer?.skipped
@@ -29,7 +28,7 @@ export function QuestionScreen({ question, questions, answers, code, warning, ne
       <form className="screen" onSubmit={(event) => { event.preventDefault(); if (ready) onNext() }}>
         <header className="hero">
           <SurveyBar code={code} onExit={onExit} />
-          <Progress question={question} questions={questions} />
+          <Progress question={question} answers={answers} />
           {question.readAloud && <p>«{question.readAloud}»</p>}
           <h1 ref={heading} tabIndex={-1} id="question">{question.text}</h1>
         </header>
@@ -149,10 +148,8 @@ function inReadingOrder(question: ChoiceQuestion, options: Option[], code: strin
   return [...options.filter((opt) => !isLast(opt)).reverse(), ...options.filter(isLast)]
 }
 
-/** No total: it changes with the answers. The bar uses the place in the whole section, so it never goes back. */
-function Progress({ question, questions }: { question: Question; questions: Question[] }) {
-  const position = questions.filter((q) => q.section === question.section).indexOf(question) + 1
-  const whole = QUESTIONS.filter((q) => q.section === question.section)
+function Progress({ question, answers }: { question: Question; answers: Answers }) {
+  const { position, total } = progressOf(question, answers)
   const sections = Object.keys(SECTIONS) as SectionId[]
   const current = sections.indexOf(question.section)
   return (
@@ -160,13 +157,13 @@ function Progress({ question, questions }: { question: Question; questions: Ques
       <div className="track" aria-hidden="true">
         {sections.map((id, index) => (
           <span key={id}>
-            <i style={{ width: index < current ? '100%' : index > current ? 0 : `${((whole.indexOf(question) + 1) / whole.length) * 100}%` }} />
+            <i style={{ width: index < current ? '100%' : index > current ? 0 : `${(position / total) * 100}%` }} />
           </span>
         ))}
       </div>
       <p>
         <b>{SECTIONS[question.section]}</b>
-        <span>Pregunta {position}</span>
+        <b role="img" aria-label={`Pregunta ${position} de ${total}`}>{position}/{total}</b>
       </p>
     </div>
   )

@@ -5,10 +5,11 @@ import { api, isSignedOut } from '../lib/api.ts'
 import { useOnline } from '../lib/device.ts'
 import { Link } from '../lib/router.tsx'
 import { Message } from './Message.tsx'
+import { UpdateNotice } from './Offline.tsx'
 import { PasswordForm } from './PasswordForm.tsx'
 
 const POLL_MS = 15_000
-const EMPTY: ResultsSummary = { accepted: 0, surveys: [] }
+const EMPTY: ResultsSummary = { accepted: 0, surveys: [], older: 0 }
 
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('es-EC', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
@@ -17,7 +18,7 @@ const formatDate = (iso: string) =>
 export function Results() {
   const [access, setAccess] = useState<'checking' | 'signed_out' | 'failed' | 'ready'>('checking')
   const online = useOnline()
-  const [{ accepted, surveys }, setResults] = useState(EMPTY)
+  const [{ accepted, surveys, older }, setResults] = useState(EMPTY)
   const [qr, setQr] = useState('')
   const projection = useRef<HTMLDialogElement>(null)
   const link = location.origin
@@ -66,6 +67,7 @@ export function Results() {
 
   return (
     <main className="desk" data-section="ficha">
+      <UpdateNotice />
       {!online && <p className="notice" role="status">Sin conexión a internet. Se actualizará al volver la conexión.</p>}
       {online && access === 'failed' && <p className="notice" role="status">El servidor no responde. Se volverá a intentar en unos segundos.</p>}
       <Link href="/" className="back">Ir a nueva encuesta</Link>
@@ -87,6 +89,7 @@ export function Results() {
           <p>{surveys.length === 0
             ? 'Todavía no llega ninguna.'
             : `Total: ${surveys.length}. Gestación (A-G): ${count('A-G')}. De 0 a 23 meses (A-I): ${count('A-I')}. De 2 a 6 años (B): ${count('B')}.`}</p>
+          {older > 0 && <p className="hint">Hechas con un cuestionario anterior: {older}. Están en la base, pero no en esta lista ni en el Excel.</p>}
           {accepted > 0 && <a className="btn btn-quiet" href="/api/results/export.xlsx" download>Descargar en Excel</a>}
           <ul className="rows">
             {surveys.map((s) => (

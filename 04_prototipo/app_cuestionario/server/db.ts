@@ -35,6 +35,7 @@ export function createStore(db: Database) {
 
     async summary(): Promise<ResultsSummary> {
       const { rows: [consents] } = await db.query('select count(*)::int as accepted from consents where accepted')
+      const { rows: [others] } = await db.query('select count(*)::int as older from surveys where questionnaire_version <> $1', [QUESTIONNAIRE_VERSION])
       const { rows } = await db.query(
         'select id, code, answers, finished_at from surveys where questionnaire_version = $1 order by finished_at desc', [QUESTIONNAIRE_VERSION],
       )
@@ -44,7 +45,7 @@ export function createStore(db: Database) {
         group: groupOf(row.answers),
         finishedAt: row.finished_at.toISOString() as string,
       }))
-      return { accepted: consents.accepted, surveys }
+      return { accepted: consents.accepted, surveys, older: others.older }
     },
 
     async exportRows() {

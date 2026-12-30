@@ -33,6 +33,36 @@ function cleanAnswer(question: Question, raw: unknown, answers: Answers): Answer
   return Object.keys(clean).length ? { selected, details: clean } : { selected }
 }
 
+const isShort = (value: unknown): value is string => typeof value === 'string' && value.length <= 60
+
+/** For a previous questionnaire, whose questions are no longer known here: checks only the shape and the size. */
+export function cleanOlderAnswers(raw: unknown): Answers | undefined {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined
+  const entries = Object.entries(raw)
+  if (entries.length === 0 || entries.length > 200) return undefined
+  const answers: Answers = {}
+  for (const [id, value] of entries) {
+    if (!isShort(id) || typeof value !== 'object' || value === null) return undefined
+    const { skipped, text, selected, details } = value as Record<string, unknown>
+    const answer: Answer = {}
+    if (skipped === true) answer.skipped = true
+    if (text !== undefined) {
+      if (!isText(text)) return undefined
+      answer.text = cleanText(text)
+    }
+    if (selected !== undefined) {
+      if (!Array.isArray(selected) || selected.length > 50 || !selected.every(isShort)) return undefined
+      answer.selected = selected
+    }
+    if (details !== undefined) {
+      if (typeof details !== 'object' || details === null || !Object.entries(details).every(([key, item]) => isShort(key) && isText(item))) return undefined
+      answer.details = Object.fromEntries(Object.entries(details).map(([key, item]) => [key, cleanText(item)]))
+    }
+    answers[id] = answer
+  }
+  return answers
+}
+
 /** Rebuilds a finished questionnaire from untrusted input. Undefined when it is not a complete, valid route. */
 export function cleanAnswers(raw: unknown): Answers | undefined {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined

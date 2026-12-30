@@ -88,6 +88,8 @@ export interface Survey {
 export interface ResultsSummary {
   accepted: number
   surveys: SurveySummary[]
+  /** Made with a previous questionnaire: stored, but not listed. */
+  older: number
 }
 
 /** The answers only leave the server in the Excel file. */

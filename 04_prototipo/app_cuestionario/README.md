@@ -79,6 +79,16 @@ La aplicación instalada y Safari no comparten lo guardado: hay que instalarla a
 
 Para cambiar una pregunta, edite `shared/questionnaire.ts` y ejecute `npm test`. No cambie los identificadores (`id`) una vez que haya respuestas reales.
 
+Si agrega, quita o cambia preguntas u opciones, suba `QUESTIONNAIRE_VERSION` y agregue la versión anterior a `OLDER_VERSIONS`. Una prueba falla, y Render no publica, si se olvida.
+
+## Actualizar los teléfonos
+
+La aplicación busca una versión nueva al abrirse, al volver a la pantalla, al recuperar internet y cada hora. Cuando la tiene descargada, muestra «Hay una versión nueva» con el botón «Actualizar ahora». No aparece en medio de una encuesta.
+
+- Lo guardado en el teléfono no se borra al actualizar.
+- Las encuestas terminadas con el cuestionario anterior se pueden sincronizar después. Quedan en la base, fuera de la lista de resultados y del Excel.
+- Una encuesta sin terminar no se puede continuar si cambió el cuestionario.
+
 ## Cuestionario v05
 
 Fuente: `00_gestion/Entregables Nelpacs/Final Etapa 1/InfanciaEc_Encuesta_Grupos_Focales_Final_v05.docx`, páginas 2 a 12. Los códigos son los del documento.
@@ -99,7 +109,7 @@ Diferencias con el documento:
 - No se pide el registro del equipo (fase, modalidad, equipo e idioma de la sesión). El código ENC reemplaza al folio y a la fecha.
 - No se incluyen la guía del grupo focal (M1 a M5) ni el ejercicio opcional (E0 a E5).
 
-Los resultados y el Excel muestran solo encuestas de la versión actual. Las de versiones anteriores siguen en la base.
+Los resultados y el Excel muestran solo encuestas de la versión actual. Las de versiones anteriores siguen en la base y se cuentan aparte.
 
 ## Límites de esta etapa
 

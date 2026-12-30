@@ -152,7 +152,6 @@ export function SurveyScreen({ id }: { id: string }) {
     <QuestionScreen
       key={question.id}
       question={question}
-      questions={questions}
       answers={survey.answers}
       code={survey.code}
       warning={warning}

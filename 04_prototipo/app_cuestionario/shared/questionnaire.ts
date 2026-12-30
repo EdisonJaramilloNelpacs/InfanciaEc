@@ -4,6 +4,9 @@ import type { Answers, Condition, Group, Option, Question, SectionId } from './t
 // Codes match the document. NR ("Prefiero no responder") is the skip button on every screen.
 // Items with two answers in one box are split: F1i2, F3a2, I2a, I4a, A1b, A9a to A9c. The team record (page 2) is left out: only the person's answers matter here.
 export const QUESTIONNAIRE_VERSION = 'v05'
+/** When questions or options change, raise the version and add the previous one here:
+    phones can still hold finished surveys made with it. */
+export const OLDER_VERSIONS = ['v03']
 
 export const SECTIONS: Record<SectionId, string> = {
   ficha: 'Perfil y etapa',
@@ -1171,5 +1174,23 @@ export const QUESTIONS: Question[] = [
     options: [yes, no],
   },
 ]
+
+/** For the routing questions, the answers that open the most questions. Used to count what may still come. */
+export const longestRoute = (answers: Answers): Answers => ({
+  P3a: { selected: ['si'] },
+  P3b: { selected: ['si'] },
+  F1i: { selected: ['2_3a'] },
+  I1: { selected: ['3'] },
+  I1a: { selected: ['si'] },
+  I2: { selected: ['redes', 'tienda'] },
+  I3: { selected: ['ninguno'] },
+  T1: { selected: ['D1'] },
+  C0: { selected: ['reciente'] },
+  C1: { selected: ['1'] },
+  I9: { selected: ['registro', 'otra_herramienta'] },
+  U1: { selected: ['android'] },
+  N1: { selected: ['agua'] },
+  N2: { selected: answers.N1?.selected?.slice(0, 1) ?? ['agua'] },
+})
 
 export const groupOf = (answers: Answers) => answers.F1r?.selected?.[0] as Group | undefined

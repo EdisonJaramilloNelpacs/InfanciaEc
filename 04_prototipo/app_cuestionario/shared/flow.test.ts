@@ -1,6 +1,7 @@
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { CLOSED, firstPending, isAnswered, isClosed, nextPosition, optionsFor, previousPosition, pruneAnswers, REVIEW, toggleOption, visibleQuestions } from './flow.ts'
-import { groupOf, QUESTIONS } from './questionnaire.ts'
+import { CLOSED, firstPending, isAnswered, isClosed, nextPosition, optionsFor, previousPosition, progressOf, pruneAnswers, REVIEW, toggleOption, visibleQuestions } from './flow.ts'
+import { groupOf, OLDER_VERSIONS, QUESTIONNAIRE_VERSION, QUESTIONS } from './questionnaire.ts'
 import type { Answer, Answers, ChoiceQuestion } from './types.ts'
 import { cleanAnswers } from './validate.ts'
 
@@ -27,6 +28,15 @@ describe('questionnaire data', () => {
       expect(new Set(q.options.map((opt) => opt.id)).size, q.id).toBe(q.options.length)
     }
   })
+})
+
+it('raises the version when questions or options change', () => {
+  // If this fails: raise QUESTIONNAIRE_VERSION, add the previous one to OLDER_VERSIONS and write the new pair here.
+  // Otherwise the server would reject surveys that phones made before updating.
+  const shape = QUESTIONS.map((q) => (q.kind === 'text' ? [q.id] : [q.id, q.kind, q.max ?? 0, ...q.options.map((opt) => opt.id)]))
+  const hash = createHash('sha256').update(JSON.stringify(shape)).digest('hex').slice(0, 12)
+  expect([QUESTIONNAIRE_VERSION, hash]).toEqual(['v05', '50e38de6717f'])
+  expect(OLDER_VERSIONS).not.toContain(QUESTIONNAIRE_VERSION)
 })
 
 describe('who can take the survey', () => {
@@ -193,9 +203,17 @@ it('every random interview reaches an end that the server accepts', () => {
   for (let i = 0; i < 600; i++) {
     const answers: Answers = {}
     const order: string[] = []
+    const last: Record<string, { position: number; total: number }> = {}
     for (let id: string | undefined = 'P1'; id && id !== REVIEW && id !== CLOSED; id = nextPosition(id, answers)) {
       const q = visibleQuestions(answers).find((item) => item.id === id)!
       order.push(id)
+      // The count moves one by one and its total never grows.
+      const progress = progressOf(q, answers)
+      const before = last[q.section]
+      expect(progress.position, id).toBe((before?.position ?? 0) + 1)
+      if (before) expect(progress.total, `${id} after ${order.at(-2)}`).toBeLessThanOrEqual(before.total)
+      if (['F6', 'I10', 'U8', 'N5', 'P4'].includes(id)) expect(progress.position, id).toBe(progress.total)
+      last[q.section] = progress
       seen.add(id)
       // Mostly people who qualify, or few interviews would go past the filter.
       if (['P1', 'P2'].includes(id) && random(20)) answers[id] = pick('si')

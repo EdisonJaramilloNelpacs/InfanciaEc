@@ -1,8 +1,8 @@
 import cookie from '@fastify/cookie'
 import Fastify, { type FastifyInstance } from 'fastify'
 import { isSurveyCode } from '../shared/ids.ts'
-import { QUESTIONNAIRE_VERSION } from '../shared/questionnaire.ts'
-import { cleanAnswers } from '../shared/validate.ts'
+import { OLDER_VERSIONS, QUESTIONNAIRE_VERSION } from '../shared/questionnaire.ts'
+import { cleanAnswers, cleanOlderAnswers } from '../shared/validate.ts'
 import { createAuth } from './auth.ts'
 import { createStore, type Database } from './db.ts'
 import { buildExcel } from './excel.ts'
@@ -79,14 +79,15 @@ export function createApp(db: Database, config: AppConfig): FastifyInstance {
     api.post('/api/surveys', async (request, reply) => {
       const { id, code, questionnaireVersion, answers, consentAt, finishedAt } = fields(request.body)
       // Its own status: the phone keeps the survey instead of giving it up.
-      if (questionnaireVersion !== QUESTIONNAIRE_VERSION) return reply.code(422).send({ error: 'unknown_version' })
-      const clean = cleanAnswers(answers)
+      const older = OLDER_VERSIONS.find((version) => version === questionnaireVersion)
+      if (!older && questionnaireVersion !== QUESTIONNAIRE_VERSION) return reply.code(422).send({ error: 'unknown_version' })
+      const clean = older ? cleanOlderAnswers(answers) : cleanAnswers(answers)
       const consent = isoTime(consentAt)
       const finished = isoTime(finishedAt)
       if (!clean || !consent || !finished || typeof id !== 'string' || !UUID.test(id) || typeof code !== 'string' || !isSurveyCode(code)) {
         return reply.code(400).send({ error: 'invalid' })
       }
-      await store.addSurvey({ id, code, questionnaireVersion, answers: clean, consentAt: consent, finishedAt: finished })
+      await store.addSurvey({ id, code, questionnaireVersion: older ?? QUESTIONNAIRE_VERSION, answers: clean, consentAt: consent, finishedAt: finished })
       return { ok: true }
     })
 

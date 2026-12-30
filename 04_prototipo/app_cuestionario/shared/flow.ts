@@ -1,4 +1,4 @@
-import { QUESTIONS } from './questionnaire.ts'
+import { longestRoute, QUESTIONS } from './questionnaire.ts'
 import type { Answer, Answers, ChoiceQuestion, Option, Question } from './types.ts'
 
 export const REVIEW = 'review'
@@ -44,6 +44,15 @@ export function isAnswered(question: Question, answer: Answer | undefined, answe
   if (question.kind === 'text') return Boolean(answer.text?.trim())
   const options = optionsFor(question, answers)
   return Boolean(answer.selected?.length) && answer.selected!.every((id) => options.some((opt) => opt.id === id))
+}
+
+/** Place in the section and its length. The length assumes the longest route still possible,
+    so it can shrink as the person answers but never grows. */
+export function progressOf(question: Question, answers: Answers): { position: number; total: number } {
+  // Without its own answer, the count stays still while an option is being chosen.
+  const { [question.id]: _own, ...others } = answers
+  const section = visibleQuestions({ ...longestRoute(others), ...others }).filter((q) => q.section === question.section)
+  return { position: section.findIndex((q) => q.id === question.id) + 1, total: section.length }
 }
 
 /** Next position after a question: another question id, the review screen, or the end for people who do not qualify. */
